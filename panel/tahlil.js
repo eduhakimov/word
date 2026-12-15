@@ -23,7 +23,15 @@
     tilxat: {n: 'Tilxat', s: 'TILXAT'},
     ishonchnoma: {n: 'Ishonchnoma', s: 'ISHONCHNOMA'},
     tarjimayihol: {n: 'Tarjimayi hol', s: 'TARJIMAYI HOL'},
-    tavsifnoma: {n: 'Tavsifnoma', s: 'TAVSIFNOMA'}
+    tavsifnoma: {n: 'Tavsifnoma', s: 'TAVSIFNOMA'},
+    // sy = sana hujjatning istalgan joyida (tepada) bo'lishi mumkin; imzosiz = familiyali imzo talab qilinmaydi
+    malumotnoma: {n: "Ma'lumotnoma", s: "MA'LUMOTNOMA", sy: 1},
+    tavsiyanoma: {n: 'Tavsiyanoma', s: 'TAVSIYANOMA'},
+    hisobot: {n: 'Hisobot', s: 'HISOBOT'},
+    elon: {n: "E'lon", s: "E'LON", sy: 1, imzosiz: 1},
+    bayonnoma: {n: 'Bayonnoma', s: 'BAYONNOMA', sy: 1},
+    dalolatnoma: {n: 'Dalolatnoma', s: 'DALOLATNOMA', sy: 1},
+    buyruq: {n: 'Buyruq', s: 'BUYRUQ', sy: 1}
   };
   (function () {
     var um = PROFIL.umumiy; delete PROFIL.umumiy;
@@ -32,7 +40,7 @@
     });
     PROFIL.umumiy = um;
   })();
-  function sarlMi(o, D) { return o.toza.replace(/\.$/, '').toUpperCase() === D.s; }
+  function sarlMi(o, D) { return o.toza.replace(/\.$/, '').replace(/[\u02BB\u02BC\u2018\u2019`]/g, "'").toUpperCase() === D.s; }
 
   function els(n, name) { return n.getElementsByTagNameNS(W, name); }
   function kid(n, name) {
@@ -269,12 +277,12 @@
       var mt = keyin.filter(function (o) { return o.toza.length >= 40; });
       qosh({id: 'matn', nk: R.rekv + ':matn', ok: mt.length > 0, nom: 'Asosiy matn', topildi: mt.length ? 'bor' : 'topilmadi', kerak: "mazmun aniq va qisqa yozilgan", dars: DS,
         qadam: ["Hujjat nomidan keyin yangi qatordan boshlang.", "Mazmunni aniq va qisqa yozing: nima, qachon, nima sababdan.", "Matnni belgilab <b>Ctrl+J</b> bosing (ikki chetga tekislash)."]});
-      var oxir = keyin.slice(-2).map(function (o) { return o.toza; }).join('\n');
+      var oxir = (D.sy ? toliq : keyin.slice(-2)).map(function (o) { return o.toza; }).join('\n');
       var sana = /\d{4}[- ]?yil|\b\d{1,2}[.\/]\d{1,2}[.\/]\d{4}\b/.test(oxir);
       qosh({id: 'sana', nk: R.rekv + ':past', ok: sana, nom: 'Sana', topildi: sana ? 'bor' : 'topilmadi', kerak: 'hujjat yozilgan yil, kun va oy', dars: DS,
         qadam: ["Matndan keyin yangi qatorga o'ting.", "Sanani yozing, masalan: <b>2026-yil 15-dekabr</b>."]});
       var imzo = keyin.length && /(^|\s)[A-ZʻʼO‘G‘]\.\s?([A-Z]\.\s?)?[A-Z][a-zʻʼ‘’']+/.test(keyin.slice(-3).map(function (o) { return o.toza; }).join(' '));
-      qosh({id: 'imzo', nk: R.rekv + ':past', ok: !!imzo, nom: 'Imzo va familiya', topildi: imzo ? 'bor' : 'topilmadi', kerak: "imzo joyi, ism bosh harfi va familiya (N. Rustamova)", dars: DS,
+      if (!D.imzosiz) qosh({id: 'imzo', nk: R.rekv + ':past', ok: !!imzo, nom: 'Imzo va familiya', topildi: imzo ? 'bor' : 'topilmadi', kerak: "imzo joyi, ism bosh harfi va familiya (N. Rustamova)", dars: DS,
         qadam: ["Sana turgan qatorning oxiriga kursorni qo'ying.", "Imzo uchun joy qoldirib, ismingiz bosh harfi va familiyangizni yozing: <b>N. Rustamova</b>.",
           "Sana chapda, familiya o'ngda tursin: orasiga <b>bitta Tab</b> qo'yib, lineykada o'ng tab belgisini o'rnating."]});
       // terish qoidalari: Enter, Shift+Enter, oraliq, ajralmas probel, tekislash
