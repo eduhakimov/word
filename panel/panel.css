@@ -106,3 +106,7 @@ button,select{font:inherit;color:inherit}
 .qoll code{background:rgba(8,13,28,.7);padding:2px 6px;border-radius:6px;font-size:13px;overflow-wrap:anywhere}
 
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.nega{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px 10px;font-size:13px;padding:10px 12px;border-radius:12px;border:1px solid var(--chiz);background:rgba(124,108,255,.08)}
+.nega dt{color:#b9b0ff;font-weight:700;white-space:nowrap}
+.nega dd{margin:0;color:var(--matn)}

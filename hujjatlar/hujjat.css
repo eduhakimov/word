@@ -36,3 +36,30 @@ a.hk:hover{border-color:var(--kok)}
 .hk span{font-size:12.5px;color:var(--xira)}
 .hk.kut{background:transparent;border-style:dashed;opacity:.65}
 .hj a.tugma{text-align:center;text-decoration:none}
+
+/* formatlash belgilari: faqat "¶ ko'rsat" yoqilganda */
+.m{display:none;font-style:normal;color:#2563eb;font-family:Manrope,sans-serif;font-weight:700}
+.belgi .m{display:inline}
+.belgi .nbs{display:none}
+.belgi .sp{display:block;font-size:.72em;color:#b45309;background:#fef3c7;border-radius:3px;padding:0 4px;width:max-content;margin-bottom:1px;text-indent:0}
+.belgi .q{outline:1px dotted #93a4cc}
+.tb{flex:1;font-style:normal;text-align:center}
+.belgi .tb{border-bottom:1px dotted #2563eb}
+.almash{display:flex;gap:9px;align-items:center;font-size:14px;cursor:pointer;background:var(--yuza);border:1px solid var(--chiz);border-radius:12px;padding:10px 12px}
+.almash input{width:18px;height:18px;accent-color:#3b82f6}
+.belgilar{font-size:13px;color:var(--xira)}
+.belgilar b{color:#8fb6ff;margin-left:6px}
+.tush{display:grid;gap:6px}
+.tush .nega{margin-top:4px}
+.bolim{font-size:13px;color:var(--xira);font-family:Manrope,sans-serif;font-weight:700;margin-top:6px}
+.qd{background:var(--yuza);border:1px solid var(--chiz);border-radius:16px;padding:14px;display:grid;gap:10px}
+.qdb{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.qdb h3{font-size:16px}
+kbd{font:700 12.5px Manrope,sans-serif;background:var(--g);color:#fff;border-radius:8px;padding:4px 9px;white-space:nowrap}
+.qd>p{color:var(--xira);font-size:14px}
+.farq2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.farq2 span{font-size:11.5px;color:var(--xira)}
+.farq2 pre{margin:3px 0 0;background:#f6f8fc;color:#1b2440;border-radius:8px;padding:8px;font:12px/1.5 "Times New Roman",serif;white-space:pre-wrap;overflow-wrap:anywhere;min-height:64px}
+.farq2 .yo{box-shadow:inset 3px 0 0 var(--ogoh)}
+.farq2 .ya{box-shadow:inset 3px 0 0 var(--ok)}
+@media (max-width:420px){.farq2{grid-template-columns:1fr}}

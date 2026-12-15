@@ -8,9 +8,12 @@
     var b = document.createElement('b'), s = document.createElement('span');
     b.textContent = (i + 1) + '. ' + IZOH[i][0]; s.textContent = IZOH[i][1];
     tush.appendChild(b); tush.appendChild(s);
+    if (IZOH[i][2]) { var d = document.createElement('dl'), t = document.createElement('dt'), v = document.createElement('dd'); d.className = 'nega'; t.textContent = 'Nima uchun'; v.textContent = IZOH[i][2]; d.appendChild(t); d.appendChild(v); tush.appendChild(d); }
   }
   qs.forEach(function (q, k) { q.addEventListener('click', function () { tanla(k); }); });
   if (qs.length) tanla(0);
+  var bel = document.getElementById('belgi'), a4 = document.getElementById('a4');
+  if (bel) bel.onchange = function () { a4.classList.toggle('belgi', bel.checked); };
 
   var el = document.getElementById('qadam'), i = 0, n = QADAM.length;
   function h(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }

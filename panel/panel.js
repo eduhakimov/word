@@ -120,6 +120,8 @@
       if (wordda) { var kb = h('button', 'havola', "Hujjatda ko'rsat"); kb.onclick = function () { korsat(x.parcha); }; p.appendChild(kb); }
       ich.appendChild(p);
     }
+    var ng = (window.WNega || {})[x.nk];
+    if (ng) ich.appendChild(h('dl', 'nega', '<dt>Nima uchun</dt><dd>' + esc(ng[0]) + '</dd><dt>Asosi</dt><dd>' + esc(ng[1]) + '</dd>'));
     // qadamlar: bittadan
     var i = 0, q = h('div', 'qadam'), n = x.qadam.length;
     function qadam() {
