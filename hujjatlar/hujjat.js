@@ -8,7 +8,7 @@
     var b = document.createElement('b'), s = document.createElement('span');
     b.textContent = (i + 1) + '. ' + IZOH[i][0]; s.textContent = IZOH[i][1];
     tush.appendChild(b); tush.appendChild(s);
-    if (IZOH[i][2]) { var d = document.createElement('dl'), t = document.createElement('dt'), v = document.createElement('dd'); d.className = 'nega'; t.textContent = 'Nima uchun'; v.textContent = IZOH[i][2]; d.appendChild(t); d.appendChild(v); tush.appendChild(d); }
+    if (IZOH[i][2]) { var d = document.createElement('dl'), t = document.createElement('dt'), v = document.createElement('dd'); d.className = 'nega'; t.textContent = 'Nima uchun'; v.textContent = IZOH[i][2]; d.appendChild(t); d.appendChild(v); if (IZOH[i][3]) { var t2 = document.createElement('dt'), v2 = document.createElement('dd'); t2.textContent = 'Asosi'; v2.textContent = IZOH[i][3]; d.appendChild(t2); d.appendChild(v2); } tush.appendChild(d); }
   }
   qs.forEach(function (q, k) { q.addEventListener('click', function () { tanla(k); }); });
   if (qs.length) tanla(0);
