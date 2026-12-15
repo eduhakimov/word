@@ -20,7 +20,8 @@
 .q-ong{margin-left:50%}
 .q-ong i{left:-1.9em}
 .q-orta{text-align:center;font-weight:700;margin:.6em 0;letter-spacing:.04em}
-.q-orta i{left:calc(50% - 4.2em)}
+.q-orta i{left:-1.7em}
+.q-past span>u{text-decoration:none;white-space:nowrap}
 .q-matn{text-align:justify;text-indent:1.6em}
 .q-matn i,.q-past i{left:-1.7em;text-indent:0}
 .q-past{margin-top:1.2em;display:block}
