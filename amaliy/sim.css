@@ -135,7 +135,7 @@
 .am-end>p{margin:0 0 14px;font-size:15px}
 .am-cmp{position:relative;height:456px;border-radius:12px;overflow:hidden;border:1px solid var(--w-line2)}
 .am-cmp .ww{position:absolute;inset:0;height:100%;border:0;border-radius:0}
-.am-cmp .ww.top{clip-path:inset(0 0 0 50%)}
+.am-cmp .ww.wtop{clip-path:inset(0 0 0 50%)}
 .am-cmp .aln{position:absolute;top:0;bottom:0;width:3px;margin-left:-1.5px;background:var(--w-hl);pointer-events:none;z-index:5;box-shadow:0 0 12px rgba(0,0,0,.5)}
 .rc{margin-top:16px;padding:14px 16px;border-radius:14px;background:var(--w-glow);border:1px solid var(--w-line2)}
 .rc b{display:block;margin-bottom:4px;font:800 13px Manrope;color:var(--w-blue)}
@@ -155,3 +155,35 @@
 .am-cl{display:flex;justify-content:space-between;margin:0 2px 8px;font:800 13px Manrope;color:var(--w-fg)}
 .am-cl span{padding:5px 12px;border-radius:999px;background:var(--w-card2);border:1px solid var(--w-line2)}
 .am-cr{display:block;width:100%;margin:10px 0 0;height:36px;accent-color:#FFB800}
+/* ---- kengaytma: backstage bo'limlari, navigatsiya, qidiruv, tema, toast */
+.bsm button.on{background:rgba(255,255,255,.22)}
+.bsm{overflow-y:auto}.bsm button{flex:0 0 auto;height:36px}
+.bsr small{line-height:1.45}
+.ww-bs .dl{display:flex;flex-direction:column;gap:6px;color:#444;margin-top:6px}
+.ath,.adt{height:40px;border:1.5px solid #2B579A;border-radius:6px;padding:0 8px;font:600 13px Manrope;background:#fff;color:#111;max-width:100%}
+.pbtn{display:inline-block;width:fit-content;padding:8px 22px;border-radius:6px;background:#2B579A;color:#fff;font:700 13px Manrope}
+.ww-nav{flex:0 0 92px;gap:5px}
+.ww-nav em{font:600 9px/1.3 Manrope;color:#666;font-style:normal}
+.ww-nav s{display:block;text-decoration:none;font:700 10px Manrope;color:#222;border-left:3px solid #2B579A;padding:2px 5px;background:#eef3fb}
+.ww-nav s.s2{margin-left:8px;border-left-color:#9ab;font-weight:600;color:#444}
+.ww-toast{position:absolute;left:50%;bottom:44px;transform:translateX(-50%);z-index:12;padding:10px 16px;border-radius:10px;background:#1c8a54;color:#fff;font:700 12.5px Manrope;box-shadow:0 10px 24px rgba(0,0,0,.4);white-space:nowrap;animation:tst .35s ease-out}
+@keyframes tst{from{opacity:0;transform:translate(-50%,10px)}}
+.ww-srchw{position:absolute;inset:34px 0 0;z-index:11;background:rgba(0,0,0,.3);display:flex;justify-content:center;align-items:flex-start;padding:10px}
+.ww-srch{width:100%;max-width:340px;background:#fff;border-radius:8px;padding:10px;box-shadow:0 18px 44px rgba(0,0,0,.45);display:flex;flex-direction:column;gap:8px}
+.asi{height:42px;border:1.5px solid #2B579A;border-radius:6px;padding:0 10px;font:600 14px Manrope;color:#111;background:#fff}
+.sres{display:flex;flex-direction:column;gap:2px;max-height:170px;overflow:auto}
+.sres small{color:#666;font-size:11.5px;padding:2px 2px 4px}
+.asr{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:40px;padding:0 10px;border:0;border-radius:6px;background:#f3f3f3;font:600 13px Manrope;color:#222;text-align:left}
+.asr:hover{background:#dde7f6}.asr span{color:#777;font-weight:500;font-size:11.5px}
+.sx{align-self:flex-end;min-height:34px;padding:0 14px;border:1px solid #bbb;border-radius:6px;background:#f3f3f3;font:600 12px Manrope;color:#333}
+.ww.th-black .ww-title,.ww.th-black .ww-tabs{background:#1b1b1b}
+.ww.th-black .wtab.file{background:#000}
+.ww.th-black .wtab.on{background:#2b2b2b;color:#fff}
+.ww.th-black .ww-rw,.ww.th-black .ww-status,.ww.th-black .ww-rw.peek .ww-ribbon{background:#2b2b2b;border-color:#444;color:#ddd}
+.ww.th-black .rbn{color:#eee}.ww.th-black .rbn:hover{background:#3d3d3d;border-color:#555}
+.ww.th-black .rbn i{color:#8ab4ff}.ww.th-black .rgrp{border-color:#444}.ww.th-black .rgrp label{color:#aaa}
+.ww.th-black .rbn .bx{background:#1f1f1f;border-color:#aaa;color:#8ab4ff}
+.ww.th-black .ww-main{background:#1a1a1a}.ww.th-black .zv,.ww.th-black .zb{color:#ddd}.ww.th-black .vi{color:#bbb}
+.ww.th-black .vi.on{background:#444;color:#fff}
+.ww.th-black .ww-nav{background:#2b2b2b;border-color:#444}.ww.th-black .ww-nav s{background:#333;color:#eee}
+.ww.pd .ww-sheet{background:#202020;color:#f0f0f0}

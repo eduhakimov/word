@@ -257,3 +257,10 @@ del{color:#c0392b}ins{color:#1d7a46;text-decoration:underline}
 
 /* dizayn.css dagi bosh sahifa .chip (absolute + animatsiya) bilan to'qnashuvni yo'qotish: so'z-chip oddiy oqim elementi */
 .term.chip{position:static;left:auto;top:auto;right:auto;bottom:auto;z-index:auto;transform:none;animation:none;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none;display:inline-flex;align-items:center;gap:0;white-space:normal;text-align:left;border-radius:999px;font-size:13.5px}
+/* torroq ekranda gorizontal toshib ketmasligi uchun: grid bolalari qisila olsin, uzun kod o'ralsin */
+.lay>*,.lts>*,.lt,.ltb,.tp,.cnt,.pn>*{min-width:0}
+.tp,.ltb{overflow-x:auto}
+.f code,.tbd code,td code,li code,p code{overflow-wrap:anywhere;word-break:break-word}
+.dm-map{max-width:100%}
+.tbd,.tbd p,.tbd li,.f p,.f li,.f a,.f td{overflow-wrap:anywhere}
+.pn{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.pn a,.pn b,.pn small{overflow-wrap:anywhere}

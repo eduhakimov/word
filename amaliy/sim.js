@@ -34,7 +34,7 @@ var RB = {
     ['Paragraph', [C('indent', 'Indent', '⇥', "abzas bo'shlig'ini o'zgartiradi"), C('spacing', 'Spacing', '↕', "abzas oralig'ini o'zgartiradi")]]
   ],
   View: [
-    ['Views', [C('v:read', 'Read Mode', '▤', "o'qish rejimi", { ev: 'view:read' }), C('v:print', 'Print Layout', '▥', "sahifa chop etiladigandek ko'rinadi", { ev: 'view:print' }), C('v:web', 'Web Layout', '▧', "veb-sahifa ko'rinishi", { ev: 'view:web' }), C('v:draft', 'Draft', '≣', "faqat matn, bezaksiz", { ev: 'view:draft' })]],
+    ['Views', [C('v:read', 'Read Mode', '▤', "o'qish rejimi", { ev: 'view:read' }), C('v:print', 'Print Layout', '▥', "sahifa chop etiladigandek ko'rinadi", { ev: 'view:print' }), C('v:web', 'Web Layout', '▧', "veb-sahifa ko'rinishi", { ev: 'view:web' }), C('v:draft', 'Draft', '\u2263', "faqat matn, bezaksiz", { ev: 'view:draft' }), C('switch', 'Switch Modes', '\u25D0', "qorong'i rejimda sahifa fonini yorug'/qorong'i qiladi")]],
     ['Show', [C('ruler', 'Ruler', '', "gorizontal va vertikal chizg'ichni ko'rsatadi", { chk: 'ruler' }), C('grid', 'Gridlines', '', "sahifaga to'r chiziqlarini chizadi", { chk: 'grid' }), C('navp', 'Navigation Pane', '', "chap tomonda navigatsiya panelini ochadi", { chk: 'navp' })]],
     ['Zoom', [C('zoomdlg', 'Zoom', '⌕', "masshtab oynasini ochadi (bu simulyatorda foizni slayder bilan belgilang)"), C('zoom100', '100%', '1:1', "masshtabni 100% ga qaytaradi"), C('zoom1p', 'One Page', '▯', "butun sahifani sig'diradi"), C('zoompw', 'Page Width', '↔', "sahifa enini oynaga moslaydi")]]
   ]
@@ -50,11 +50,14 @@ var NAMES = {
   'view:print': ["Print Layout", "sahifa chop etiladigandek ko'rinadi"], 'view:read': ["Read Mode", "o'qish rejimi"],
   'view:web': ["Web Layout", "veb-sahifa ko'rinishi"], 'view:draft': ["Draft", "faqat matn"]
 };
+NAMES['bs:copy'] = ["Save a Copy", "hujjat nusxasini yangi nom bilan saqlaydi"]; NAMES['bs:account'] = ["Account", "Office mavzusi va akkaunt sozlamalari"];
+NAMES['search:open'] = ["Qidiruv qutisi (lupa)", "buyruqni nomi bo'yicha topadi"]; NAMES['theme'] = ["Office Theme ro'yxati", "dastur rangini tanlaydi"]; NAMES['dlg:type'] = ["Turi (Save as type)", "fayl formatini tanlaydi"];
 ['Info', 'New', 'Open', 'Print', 'Share', 'Options'].forEach(function (n) { NAMES['bs:' + n.toLowerCase()] = [n, "File menyusining boshqa bo'limi"]; });
 
 /* ---------- lug'at ---------- */
 var BASE = { tab: 'Home', ribbon: 'full', peek: false, ruler: false, grid: false, navp: false, zoom: 100, view: 'print',
-  backstage: false, dlg: false, dlgName: 'Hujjat1', name: 'Hujjat1', saved: false, dirty: false };
+  backstage: false, bsPage: '', dlg: false, dlgTitle: 'Save As', dlgName: 'Hujjat1', name: 'Hujjat1', saved: false, dirty: false,
+  theme: 'colorful', pagelight: false, ftype: 'docx', pdf: false, search: false, sq: '' };
 var DOC = ['<b>Semestr hisoboti</b>',
   "Ushbu hisobotda 2026-yil kuzgi semestrda bajarilgan ishlar qisqacha bayon qilinadi.",
   "Guruhda 16 hafta davomida dars o'tildi, davomat o'rtacha 94 foizni tashkil etdi.",
@@ -76,6 +79,25 @@ function ribbonHTML(S) {
     }).join('') + '</div><label>' + g[0] + '</label></div>';
   }).join('');
 }
+function bsPane(S) {
+  var P = S.bsPage;
+  if (P === 'account') return '<b>Account</b><label class="dl">Office Theme<select class="ath" data-ev="theme">' +
+    [['colorful', 'Colorful'], ['darkgray', 'Dark Gray'], ['black', 'Black'], ['white', 'White'], ['system', 'Use system setting']].map(function (o) { return '<option value="' + o[0] + '"' + (S.theme === o[0] ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select></label><small>Tanlov barcha Office dasturlariga ta\u2019sir qiladi.</small>';
+  if (P === 'print') return '<b>Print</b><small>Nusxalar soni: 1 \u00B7 Printer: Office printeri</small><span class="pbtn">Print</span><small>O\u2019ng tomonda chop etilishi ko\u2019rinadi (Print Preview).</small>';
+  if (P === 'info') return '<b>Info</b><small>Hujjat xossalari, himoya va versiyalar shu yerda.</small>';
+  if (P === 'new') return '<b>New</b><small>Bo\u2019sh hujjat yoki tayyor shablon tanlanadi.</small>';
+  if (P === 'open') return '<b>Open</b><small>Yaqinda ochilgan fayllar va fayl joylashuvlari.</small>';
+  if (P === 'share') return '<b>Share</b><small>Hujjatni boshqalarga yuborish yoki birga tahrirlash.</small>';
+  if (P === 'options') return '<b>Options</b><small>Word sozlamalari oynasini ochadi.</small>';
+  return '<b>' + (S.saved ? esc(S.name) : 'Hujjat1') + '</b><small>' + (S.saved ? 'Saqlangan hujjat' : 'Hali saqlanmagan hujjat') + '</small>';
+}
+function searchHTML(S) {
+  var q = S.sq.trim().toLowerCase();
+  var all = [['ruler', 'Ruler', 'View \u203A Show'], ['grid', 'Gridlines', 'View \u203A Show'], ['navp', 'Navigation Pane', 'View \u203A Show'], ['zoom100', '100%', 'View \u203A Zoom'], ['bold', 'Bold', 'Home \u203A Font']];
+  var res = q ? all.filter(function (r) { return r[1].toLowerCase().indexOf(q) > -1; }) : all.slice(0, 3);
+  return (q ? '' : '<small>Yaqinda ishlatilgan buyruqlar:</small>') + (res.length ? res.map(function (r) {
+    return '<button type="button" class="asr" data-ev="search:pick:' + r[0] + '"><b>' + r[1] + '</b><span>' + r[2] + '</span></button>'; }).join('') : '<small>Hech narsa topilmadi.</small>');
+}
 function winHTML(S) {
   var tabs = ['File', 'Home', 'Insert', 'Layout', 'View'].map(function (n) {
     return '<button type="button" class="wtab' + (n === 'File' ? ' file' : '') + (S.tab === n && !S.backstage ? ' on' : '') + '" data-ev="tab:' + n + '">' + n + '</button>';
@@ -89,11 +111,11 @@ function winHTML(S) {
     '<div class="ww-title"><span class="ww-qa"><button type="button" class="qb" data-ev="qat:save" title="Save">' + svg('<path d="M2.5 2.5h8l3 3v8h-11z"/><path d="M5 2.5v3.5h5V2.5M5 13.5V9h6v4.5"/>') + '</button>' +
       '<button type="button" class="qb dis" tabindex="-1" aria-hidden="true">' + svg('<path d="M3 6h7a3 3 0 0 1 0 6H6M3 6l3-3M3 6l3 3"/>') + '</button>' +
       '<button type="button" class="qb dis" tabindex="-1" aria-hidden="true">' + svg('<path d="M13 6H6a3 3 0 0 0 0 6h4M13 6l-3-3M13 6l-3 3"/>') + '</button></span>' +
-      '<b>' + esc(nm) + '</b><span class="ww-dots"><i></i><i></i><i></i></span></div>' +
-    (read ? '<div class="ww-readbar"><span>O’qish rejimi</span><button type="button" data-ev="view:print">Tahrirlashga qaytish</button></div>' :
+      '<b>' + esc(nm) + '</b><button type="button" class="qb" data-ev="search:open" title="Search" aria-label="Qidiruv">' + svg('<circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/>') + '</button><span class="ww-dots"><i></i><i></i><i></i></span></div>' +
+    (read ? '<div class="ww-readbar"><span>Read Mode</span><button type="button" data-ev="view:print">Edit Document</button></div>' :
     '<div class="ww-tabs">' + tabs + '<button type="button" class="wcol" data-ev="btn:rbtn" title="' + (S.ribbon === 'full' ? 'Collapse the Ribbon' : 'Pin the ribbon') + '">' + (S.ribbon === 'full' ? '˄' : '˅') + '</button></div>' +
     '<div class="ww-rw ' + rcls + '"><div class="ww-ribbon">' + ribbonHTML(S) + '</div></div>') +
-    '<div class="ww-main">' + (S.navp ? '<div class="ww-nav"><b>Navigation</b><u></u><u></u><u></u></div>' : '') +
+    '<div class="ww-main">' + (S.navp ? '<div class="ww-nav"><b>Navigation</b><em>Headings \u00B7 Pages \u00B7 Results</em><s>Semestr hisoboti</s><s class="s2">Davomat</s><s class="s2">Natijalar</s></div>' : '') +
     '<div class="ww-canvas v-' + S.view + '"><div class="ww-scale"><div class="ww-zoom">' +
       (S.ruler && S.view === 'print' ? '<div class="ww-rh" title="Ruler"><span class="m l"></span><span class="m r"></span><s class="i1"></s><s class="i2"></s></div><div class="ww-rv"></div>' : '') +
       '<div class="ww-sheet' + (S.grid ? ' grid' : '') + '">' + doc + '</div></div></div></div></div>' +
@@ -104,14 +126,16 @@ function winHTML(S) {
       '<span class="ww-zoomc"><button type="button" class="zb" data-ev="zoom:-" aria-label="Kichraytirish">−</button>' +
       '<input type="range" min="10" max="500" step="1" value="' + S.zoom + '" aria-label="Masshtab" data-ev="zoom">' +
       '<button type="button" class="zb" data-ev="zoom:+" aria-label="Kattalashtirish">+</button><b class="zv">' + Math.round(S.zoom) + '%</b></span></span></div>' +
-    (S.backstage ? '<div class="ww-bs"><div class="bsm"><button type="button" class="bsb" data-ev="bs:back" aria-label="Orqaga">←</button>' +
-      ['Info', 'New', 'Open', 'Save', 'Save As', 'Print', 'Share', 'Options'].map(function (n) {
-        var e = n === 'Save' ? 'bs:save' : n === 'Save As' ? 'bs:saveas' : 'bs:' + n.toLowerCase();
-        return '<button type="button" data-ev="' + e + '">' + n + '</button>';
-      }).join('') + '</div><div class="bsr"><b>' + (S.saved ? esc(S.name) : 'Hujjat1') + '</b><small>' + (S.saved ? 'Saqlangan hujjat' : "Hali saqlanmagan hujjat") + '</small></div></div>' : '') +
-    (S.dlg ? '<div class="ww-dlgw"><div class="ww-dlg" role="dialog" aria-label="Save As"><b>Save As</b><div class="dl">Saqlash joyi: <u>Bu kompyuter › Hujjatlar</u></div>' +
-      '<label class="dl">Fayl nomi<input type="text" class="adn" data-ev="dlg:name" value="' + esc(S.dlgName) + '" maxlength="40" autocomplete="off"></label><div class="dl">Turi: Word Document (*.docx)</div>' +
-      '<div class="db"><button type="button" class="pri" data-ev="dlg:save">Save</button><button type="button" data-ev="dlg:cancel">Cancel</button></div></div></div>' : '');
+    (S.backstage ? '<div class="ww-bs"><div class="bsm"><button type="button" class="bsb" data-ev="bs:back" aria-label="Orqaga">\u2190</button>' +
+      ['Info', 'New', 'Open', 'Save', 'Save As', 'Save a Copy', 'Print', 'Share', 'Account', 'Options'].map(function (n) {
+        var e = n === 'Save' ? 'bs:save' : n === 'Save As' ? 'bs:saveas' : n === 'Save a Copy' ? 'bs:copy' : 'bs:' + n.toLowerCase();
+        return '<button type="button" class="' + (S.bsPage === n.toLowerCase() ? 'on' : '') + '" data-ev="' + e + '">' + n + '</button>';
+      }).join('') + '</div><div class="bsr">' + bsPane(S) + '</div></div>' : '') +
+    (S.dlg ? '<div class="ww-dlgw"><div class="ww-dlg" role="dialog" aria-label="' + S.dlgTitle + '"><b>' + S.dlgTitle + '</b><div class="dl">Saqlash joyi: <u>Bu kompyuter › Hujjatlar</u></div>' +
+      '<label class="dl">Fayl nomi<input type="text" class="adn" data-ev="dlg:name" value="' + esc(S.dlgName) + '" maxlength="40" autocomplete="off"></label><label class="dl">Turi<select class="adt" data-ev="dlg:type"><option value="docx"' + (S.ftype === 'docx' ? ' selected' : '') + '>Word Document (*.docx)</option><option value="pdf"' + (S.ftype === 'pdf' ? ' selected' : '') + '>PDF (*.pdf)</option></select></label>' +
+      '<div class="db"><button type="button" class="pri" data-ev="dlg:save">Save</button><button type="button" data-ev="dlg:cancel">Cancel</button></div></div></div>' : '') +
+    (S.pdf ? '<div class="ww-toast">' + esc(S.name) + '.pdf yaratildi</div>' : '') +
+    (S.search ? '<div class="ww-srchw"><div class="ww-srch"><input type="text" class="asi" data-ev="search:type" placeholder="Buyruqni qidiring…" value="' + esc(S.sq) + '" autocomplete="off"><div class="sres">' + searchHTML(S) + '</div><button type="button" class="sx" data-ev="search:close">Yopish</button></div></div>' : '');
 }
 function dims(root) {
   var c = $('.ww-canvas', root);
@@ -129,7 +153,7 @@ function scaleCanvas(root, S) {
   sc.style.width = w + 'px'; sc.style.height = hh + 'px';
   var cv = $('.ww-canvas', root); if (cv && cv.classList.contains('v-web')) { sc.style.width = '100%'; }
 }
-function paint(root, S) { root.innerHTML = winHTML(S); scaleCanvas(root, S); }
+function paint(root, S) { root.innerHTML = winHTML(S); root.classList.toggle('th-black', S.theme === 'black'); root.classList.toggle('pd', S.theme === 'black' && !S.pagelight); scaleCanvas(root, S); }
 
 /* ---------- dars ---------- */
 function Lesson(box, cfg) {
@@ -158,6 +182,9 @@ function Lesson(box, cfg) {
     if (ev === 'zoom') return $('input[type=range]', root);
     if (ev === 'sheet') return $('.ww-canvas', root);
     if (ev === 'dlg:name') return $('.adn', root);
+    if (ev === 'theme') return $('.ath', root);
+    if (ev === 'dlg:type') return $('.adt', root);
+    if (ev === 'search:type') return $('.asi', root);
     return $('[data-ev="' + ev + '"]', root);
   }
   function match(want) {
@@ -177,6 +204,8 @@ function Lesson(box, cfg) {
     if (k === 'tab') return ["«" + p[1] + "» yorlig'i", TABTIP[p[1]]];
     if (CTL[ev]) return ["«" + CTL[ev].label + "»", CTL[ev].tip];
     if (NAMES[ev]) return ["«" + NAMES[ev][0] + "»", NAMES[ev][1]];
+    if (k === 'search' && p[1] === 'pick') return ["Qidiruv natijasi \u00AB" + (p[2] === 'navp' ? 'Navigation Pane' : p[2] === 'grid' ? 'Gridlines' : p[2] === 'ruler' ? 'Ruler' : p[2]) + "\u00BB", "shu buyruqni bajaradi"];
+    if (k === 'search' && p[1] === 'type') return ["Qidiruv matni", "natijalarni toraytiradi"];
     if (k === 'key') return ["Bu tugmalar birikmasi", "hozir kerak emas"];
     if (k === 'zoom') return ["Masshtab", "hozir " + Math.round(S.zoom) + "%"];
     return [ev, ''];
@@ -190,24 +219,32 @@ function Lesson(box, cfg) {
     if (k === 'btn') {
       if (a === 'rbtn') { S.ribbon = S.ribbon === 'full' ? 'tabs' : 'full'; S.peek = false; return; }
       var hit = true;
-      if (a === 'ruler') S.ruler = !S.ruler; else if (a === 'grid') S.grid = !S.grid; else if (a === 'navp') S.navp = !S.navp;
+      if (a === 'switch') { if (S.theme === 'black') S.pagelight = !S.pagelight; } else if (a === 'ruler') S.ruler = !S.ruler; else if (a === 'grid') S.grid = !S.grid; else if (a === 'navp') S.navp = !S.navp;
       else if (a === 'zoom100') S.zoom = 100; else if (a === 'zoom1p') S.zoom = fitOne(root); else if (a === 'zoompw') S.zoom = fitW(root); else hit = false;
       if (S.peek) S.peek = false; return;
     }
     if (k === 'view') { S.view = a; return; }
-    if (k === 'key') { if (a === 'ctrl+f1') { S.ribbon = S.ribbon === 'full' ? 'tabs' : 'full'; S.peek = false; } else if (a === 'ctrl+s') save(); return; }
+    if (k === 'theme') { S.theme = m && m.v ? m.v : S.theme; S.pagelight = false; return; }
+    if (k === 'search') {
+      if (a === 'open') { S.search = true; S.sq = ''; } else if (a === 'close') S.search = false; else if (a === 'type') S.sq = m && m.v != null ? m.v : S.sq;
+      else if (a === 'pick') { var id = p[2]; if (id === 'ruler') S.ruler = !S.ruler; else if (id === 'grid') S.grid = !S.grid; else if (id === 'navp') S.navp = !S.navp; else if (id === 'zoom100') S.zoom = 100; S.search = false; }
+      return;
+    }
+    if (k === 'key') { if (a === 'ctrl+f1') { S.ribbon = S.ribbon === 'full' ? 'tabs' : 'full'; S.peek = false; } else if (a === 'ctrl+s') save(); else if (a === 'f12') { S.backstage = false; openDlg(); } else if (a === 'ctrl+f') S.navp = true; else if (a === 'alt+q') { S.search = true; S.sq = ''; } return; }
     if (k === 'qat') { save(); return; }
-    if (k === 'bs') { if (a === 'back') S.backstage = false; else if (a === 'save') { save(); } else if (a === 'saveas') { S.backstage = false; openDlg(); } return; }
+    if (k === 'bs') { if (a === 'back') S.backstage = false; else if (a === 'save') { save(); } else if (a === 'saveas') { S.backstage = false; openDlg(); } else if (a === 'copy') { S.backstage = false; openDlg('Save a Copy'); } else S.bsPage = a; return; }
     if (k === 'dlg') {
       if (a === 'name') S.dlgName = m && m.v != null ? m.v : S.dlgName;
+      else if (a === 'save' && S.ftype === 'pdf') { S.pdf = true; S.dlg = false; S.ftype = 'docx'; }
       else if (a === 'save') { var n = String(S.dlgName).replace(/\.docx$/i, '').trim(); if (!n) { S.dlgName = 'Hujjat1'; n = 'Hujjat1'; } S.name = n; S.saved = true; S.dirty = false; S.dlg = false; }
       else if (a === 'cancel') S.dlg = false;
+      else if (a === 'type') S.ftype = m && m.v ? m.v : S.ftype;
       return;
     }
     if (k === 'zoom') { var z = m && m.z != null ? m.z : S.zoom; S.zoom = Math.max(10, Math.min(500, z)); return; }
     if (k === 'sheet') { if (S.peek) S.peek = false; }
   }
-  function openDlg() { S.dlg = true; S.dlgName = S.name; }
+  function openDlg(t) { S.dlg = true; S.dlgTitle = t || 'Save As'; S.dlgName = S.name; S.ftype = 'docx'; }
   function save() { S.backstage = false; if (!S.saved) openDlg(); else S.dirty = false; }
 
   function fire(ev, m, fromDemo) {
@@ -242,7 +279,9 @@ function Lesson(box, cfg) {
   }
   function stepOk(st) {
     if (st.z) return S.zoom >= st.z[0] && S.zoom <= st.z[1];
-    if (st.renamed) return String(S.dlgName).trim().length > 0 && S.dlgName !== 'Hujjat1';
+    if (st.renamed) return String(S.dlgName).trim().length > 0 && S.dlgName !== S.name;
+    if (st.theme) return S.theme === st.theme;
+    if (st.ftype) return S.ftype === st.ftype;
     return true;
   }
 
@@ -331,7 +370,7 @@ function Lesson(box, cfg) {
     endEl.hidden = false;
     var a = assign(clone(BASE), cfg.init || {}), b = assign(assign(clone(BASE), cfg.init || {}), cfg.cmp.b), a2 = assign(a, cfg.cmp.a);
     endEl.innerHTML = '<h3>Oldin va keyin</h3><p class="dim">Chiziqni suring — natija hujjatda shunday o’zgaradi.</p>' +
-      '<div class="am-cl"><span>‹ ' + esc(cfg.cmp.la) + '</span><span>' + esc(cfg.cmp.lb) + ' ›</span></div><div class="am-cmp"><div class="ww static" data-s="a"></div><div class="ww static top" data-s="b"></div><i class="aln"></i></div>' +
+      '<div class="am-cl"><span>‹ ' + esc(cfg.cmp.la) + '</span><span>' + esc(cfg.cmp.lb) + ' ›</span></div><div class="am-cmp"><div class="ww static" data-s="a"></div><div class="ww static wtop" data-s="b"></div><i class="aln"></i></div>' +
       '<input class="am-cr" type="range" min="0" max="100" value="50" aria-label="Oldin va keyin">' +
       '<div class="rc"><b>Eslab qoling</b><p>' + esc(cfg.recap) + '</p></div>' +
       '<div class="ln-row"><a class="wbtn pri" href="' + esc(cfg.link) + '">To’liq matn va manba</a><a class="wbtn" href="./">Boshqa amaliy darslar</a></div>';
@@ -364,6 +403,14 @@ function Lesson(box, cfg) {
           var to = +ev.split(':')[1], from = S.zoom, n = 14;
           for (var j = 1; j <= n; j++) { S.zoom = from + (to - from) * j / n; var rg2 = $('input[type=range]', root); if (rg2) rg2.value = S.zoom; scaleCanvas(root, S); var zv = $('.zv', root); if (zv) zv.textContent = Math.round(S.zoom) + '%'; await sleep(45); if (my !== token) return; }
           fire('zoom', { z: to }, true);
+        } else if (ev.indexOf('sel:') === 0) {
+          var sp = ev.slice(4), li = sp.lastIndexOf(':'), en = sp.slice(0, li), val = sp.slice(li + 1), se = targetEl(en);
+          if (se) { moveTo(se); se.classList.add('tgt'); await sleep(900); if (my !== token) return; se.value = val; se.classList.remove('tgt'); }
+          fire(en, { v: val }, true);
+        } else if (ev.indexOf('stype:') === 0) {
+          var si = $('.asi', root); moveTo(si); await sleep(700); if (my !== token) return;
+          var stx = ev.slice(6); si.focus(); S.sq = '';
+          for (var sq = 1; sq <= stx.length; sq++) { S.sq = stx.slice(0, sq); si.value = S.sq; var sr = $('.sres', root); if (sr) sr.innerHTML = searchHTML(S); await sleep(150); if (my !== token) return; }
         } else if (ev.indexOf('type:') === 0) {
           var inp = $('.adn', root); moveTo(inp); await sleep(700); if (my !== token) return;
           var txt = ev.slice(5); inp.focus(); inp.value = ''; S.dlgName = '';
@@ -386,7 +433,7 @@ function Lesson(box, cfg) {
   root.addEventListener('click', function (e) {
     if (phase === 'tanish' || phase === 'korsat') return;
     var b = e.target.closest('[data-ev]');
-    if (b && b.tagName !== 'INPUT') {
+    if (b && b.tagName !== 'INPUT' && b.tagName !== 'SELECT') {
       var ev = b.dataset.ev, m = null;
       if (ev === 'zoom:-' || ev === 'zoom:+') { m = { z: Math.round(S.zoom / 10) * 10 + (ev === 'zoom:+' ? 10 : -10) }; ev = 'zoom'; }
       fire(ev, m); return;
@@ -397,18 +444,25 @@ function Lesson(box, cfg) {
     if (e.target.matches('input[type=range]')) {
       if (phase === 'tanish' || phase === 'korsat') return;
       S.zoom = +e.target.value; scaleCanvas(root, S); var zv = $('.zv', root); if (zv) zv.textContent = Math.round(S.zoom) + '%';
+    } else if (e.target.matches('.asi')) {
+      S.sq = e.target.value; var sr2 = $('.sres', root); if (sr2) sr2.innerHTML = searchHTML(S);
+      if (!e.target._f) { e.target._f = 1; fire('search:type', { v: e.target.value }); }
     } else if (e.target.matches('.adn')) {
       S.dlgName = e.target.value; if (phase === 'bajar' || phase === 'sina' || phase === 'takror') { if (!e.target._f) { e.target._f = 1; fire('dlg:name', { v: e.target.value }); } }
     }
   });
   root.addEventListener('change', function (e) {
     if (e.target.matches('input[type=range]') && phase !== 'tanish' && phase !== 'korsat') { fire('zoom', { z: +e.target.value }); }
+    else if (e.target.matches('select')) { fire(e.target.dataset.ev, { v: e.target.value }); }
   });
   root.addEventListener('keydown', function (e) {
     if (phase === 'tanish' || phase === 'korsat') return;
     var k = null;
     if (e.ctrlKey && e.key.toLowerCase() === 's') k = 'key:ctrl+s';
     else if (e.ctrlKey && e.key === 'F1') k = 'key:ctrl+f1';
+    else if (e.ctrlKey && e.key.toLowerCase() === 'f') k = 'key:ctrl+f';
+    else if (e.key === 'F12') k = 'key:f12';
+    else if (e.altKey && e.key.toLowerCase() === 'q') k = 'key:alt+q';
     if (k) { e.preventDefault(); fire(k); }
     else if (e.key === 'Enter' && e.target.matches('.adn')) { e.preventDefault(); fire('dlg:save'); }
   });
