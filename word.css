@@ -251,3 +251,6 @@ del{color:#c0392b}ins{color:#1d7a46;text-decoration:underline}
 .lts{display:grid;gap:10px}.lt{border:1px solid var(--w-line);border-radius:var(--w-r);background:linear-gradient(160deg,var(--w-card2),var(--w-card))}
 .lt summary{list-style:none;cursor:pointer;padding:14px;display:grid;gap:4px;min-height:60px}.lt summary::-webkit-details-marker{display:none}
 .lt summary b{font:800 17px var(--w-hd)}.lt summary span{color:var(--w-mut);font-size:14.5px;line-height:1.5}.ltb{padding:0 14px 16px}
+/* amaliy dars tugmasi (modul kartochkasida) */
+.amb{display:flex;align-items:center;justify-content:center;min-height:52px;margin:4px 0 14px;padding:0 18px;border-radius:14px;background:linear-gradient(120deg,var(--w-blue),var(--w-vio));color:#fff!important;font:800 16px Manrope;text-decoration:none;box-shadow:0 10px 28px -12px var(--w-blue)}
+.amb:hover{filter:brightness(1.1)}
