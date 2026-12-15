@@ -11,7 +11,8 @@
     magistr: {nom: 'Magistrlik dissertatsiyasi', pg: 'A4', m: {top: 2, bottom: 2, left: 3, right: 2}, font: 'Times New Roman', sz: 14, line: 1.5, tuz: 1},
     bmi: {nom: 'BMI, kurs ishi, referat', pg: 'A4', m: {top: 2, bottom: 2, left: 3, right: 1.5}, font: 'Times New Roman', sz: 14, line: 1.5, tuz: 1},
     apa: {nom: 'APA 7 (ilmiy maqola)', m: {top: 2.54, bottom: 2.54, left: 2.54, right: 2.54}, font: 'Times New Roman', sz: 12, line: 2, ind: 1.27},
-    umumiy: {nom: 'Ish hujjati (ariza, xat, buyruq)', pg: 'A4'}
+    ariza: {nom: 'Ariza', pg: 'A4', m: {top: 2, bottom: 2, left: 3, right: 1.5}, font: 'Times New Roman', sz: 14, rekv: 'ariza'},
+    umumiy: {nom: 'Boshqa ish hujjati', pg: 'A4', m: {top: 2, bottom: 2, left: 3, right: 1.5}}
   };
 
   function els(n, name) { return n.getElementsByTagNameNS(W, name); }
@@ -39,7 +40,10 @@
     if (ind) {
       if (at(ind, 'firstLine') != null) o.ind = num(at(ind, 'firstLine')) / CM;
       else if (at(ind, 'hanging') != null) o.ind = -num(at(ind, 'hanging')) / CM;
+      var lf = at(ind, 'left') != null ? at(ind, 'left') : at(ind, 'start');
+      if (lf != null) o.left = num(lf) / CM;
     }
+    var jc = kid(pPr, 'jc'); if (jc) o.jc = at(jc, 'val');
     var ol = kid(pPr, 'outlineLvl'); if (ol) o.outline = num(at(ol, 'val'));
     return o;
   }
@@ -103,7 +107,7 @@
     var S = styles(docs);
 
     // abzaslar
-    var ps = els(body, 'p'), P = [], hammasi = [];
+    var ps = els(body, 'p'), P = [], hammasi = [], toliq = [];
     for (var i = 0; i < ps.length; i++) {
       var p = ps[i];
       if (inside(p, 'txbxContent', body)) continue;
@@ -135,15 +139,19 @@
         font: top(fonts), sz: num(top(sizes)),
         line: pick([dir].concat(stp, [S.dp]), 'line') || 1,
         ind: pick([dir].concat(stp, [S.dp]), 'ind') || 0,
+        left: pick([dir].concat(stp, [S.dp]), 'left') || 0,
+        jc: pick([dir].concat(stp, [S.dp]), 'jc') || 'left',
         bosh: bosh || (/^ {2,}/.test(text) ? 'probel' : '')
       };
       hammasi.push(o);
       if (!o.jadval && !o.sarlavha && o.toza.length >= 60) P.push(o);
+      if (o.toza) toliq.push(o);
     }
     var butun = hammasi.map(function (o) { return o.toza; }).join('\n');
-    var aniq = turi(hammasi.slice(0, 60).map(function (o) { return o.toza; }).join('\n'));
+    var aniq = hammasi.slice(0, 15).some(function (o) { return /^ARIZA\.?$/i.test(o.toza); }) ? 'ariza' : turi(hammasi.slice(0, 60).map(function (o) { return o.toza; }).join('\n'));
     tur = tur || aniq;
     var R = PROFIL[tur], out = [];
+    if (R.rekv) P = toliq;
 
     function qosh(o) { out.push(o); }
     function yomon(fn) { return P.filter(fn); }
@@ -214,6 +222,39 @@
           qadam: ['Asosiy matnni belgilang.', '<b>Home</b> → <b>Paragraph</b> guruhi burchagidagi kichik strelkani bosing.',
             'Special maydonida <b>First line</b> ni tanlang.', 'By maydoniga <b>' + uz(R.ind) + ' sm</b> yozib, <b>OK</b> bosing.']});
       }
+    }
+
+    // rekvizitlar (hujjat turiga xos qismlar)
+    if (R.rekv === 'ariza') {
+      var ti = -1;
+      toliq.forEach(function (o, k) { if (ti < 0 && /^ARIZA\.?$/i.test(o.toza)) ti = k; });
+      var oldin = ti > 0 ? toliq.slice(0, ti) : [], keyin = ti >= 0 ? toliq.slice(ti + 1) : toliq;
+      var ongda = oldin.length && oldin.every(function (o) { return o.left >= 6 || o.jc === 'right'; });
+      var surma = oldin.some(function (o) { return o.bosh || /\t| {3,}/.test(o.text); });
+      qosh({id: 'kimga', ok: !!ongda && !surma, nom: 'Kimga va kimdan bloki',
+        topildi: !oldin.length ? 'sarlavhadan oldin topilmadi' : surma ? 'Tab yoki probel bilan surilgan' : ongda ? "o'ngda" : "varaqning o'ng yarmida emas",
+        kerak: "varaqning o'ng yarmida, chekinish bilan", parcha: oldin.length ? oldin[0].toza.slice(0, 90) : '', dars: 'hujjatlar/ariza.html',
+        qadam: ["Varaq boshiga kimga yozilayotganini kiriting: lavozim va familiya (masalan, <b>rektori A. Karimovga</b>).",
+          "Keyingi qatorga kimdan ekanini yozing: fakultet, guruh, ism-familiya, oxirida <b>-dan</b>.",
+          "Shu qatorlarni belgilang, Tab va ortiqcha probellarni o'chiring.",
+          "<b>Home</b> → <b>Paragraph</b> guruhi burchagidagi strelkani bosing.", "Indentation Left: <b>9 sm</b> kiriting va <b>OK</b> bosing."]});
+      var tp = ti >= 0 ? toliq[ti] : null;
+      qosh({id: 'nom', ok: !!tp && tp.jc === 'center' && tp.toza === tp.toza.toUpperCase(), nom: 'Hujjat nomi: ARIZA',
+        topildi: !tp ? 'topilmadi' : tp.jc !== 'center' ? "o'rtada emas" : tp.toza !== tp.toza.toUpperCase() ? 'kichik harflarda' : "to'g'ri",
+        kerak: "alohida qatorda, o'rtada, bosh harflarda", dars: 'hujjatlar/ariza.html',
+        qadam: ["Kimdan blokidan keyin yangi qatorga <b>ARIZA</b> deb yozing.", "Shu qatorga kursorni qo'ying.", "<b>Ctrl+E</b> bosing: so'z varaq o'rtasiga o'tadi.",
+          "Chap chekinish qolgan bo'lsa: Paragraph oynasida Left: <b>0</b> qiling."]});
+      var mt = keyin.filter(function (o) { return o.toza.length >= 40; });
+      qosh({id: 'matn', ok: mt.length > 0, nom: 'Asosiy matn', topildi: mt.length ? 'bor' : 'topilmadi', kerak: "iltimos, taklif yoki shikoyat aniq va qisqa yozilgan", dars: 'hujjatlar/ariza.html',
+        qadam: ["ARIZA so'zidan keyin yangi qatordan boshlang.", "Nima so'rayotganingizni bir-ikki jumlada yozing: nima, qachondan, nima sababdan.", "Matnni belgilab <b>Ctrl+J</b> bosing (ikki chetga tekislash)."]});
+      var oxir = keyin.slice(-2).map(function (o) { return o.toza; }).join('\n');
+      var sana = /\d{4}[- ]?yil|\b\d{1,2}[.\/]\d{1,2}[.\/]\d{4}\b/.test(oxir);
+      qosh({id: 'sana', ok: sana, nom: 'Sana', topildi: sana ? 'bor' : 'topilmadi', kerak: 'ariza yozilgan yil, kun va oy', dars: 'hujjatlar/ariza.html',
+        qadam: ["Matndan keyin yangi qatorga o'ting.", "Sanani yozing, masalan: <b>2026-yil 15-dekabr</b>."]});
+      var imzo = keyin.length && /(^|\s)[A-ZʻʼO‘G‘]\.\s?([A-Z]\.\s?)?[A-Z][a-zʻʼ‘’']+/.test(keyin.slice(-3).map(function (o) { return o.toza; }).join(' '));
+      qosh({id: 'imzo', ok: !!imzo, nom: 'Imzo va familiya', topildi: imzo ? 'bor' : 'topilmadi', kerak: "imzo joyi, ism bosh harfi va familiya (N. Rustamova)", dars: 'hujjatlar/ariza.html',
+        qadam: ["Sana turgan qatorning oxiriga kursorni qo'ying.", "Imzo uchun joy qoldirib, ismingiz bosh harfi va familiyangizni yozing: <b>N. Rustamova</b>.",
+          "Sana chapda, familiya o'ngda tursin: orasiga <b>bitta Tab</b> qo'yib, lineykada o'ng tab belgisini o'rnating."]});
     }
     // 5. umumiy tozalik
     var q2 = hammasi.filter(function (o) { return /\S {2,}\S/.test(o.text); });

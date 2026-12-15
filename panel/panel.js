@@ -2,7 +2,9 @@
 (function () {
   'use strict';
   var $ = function (s, r) { return (r || document).querySelector(s); };
-  var T = window.WTahlil, ilova = $('#ilova'), wordda = false, oxirgi = null, tur = '', ochiq = '';
+  var T = window.WTahlil, ilova = $('#ilova'), wordda = false, oxirgi = null, ochiq = '';
+  var tur = (new URLSearchParams(location.search).get('tur') || '');
+  if (!T.PROFIL[tur]) tur = '';
   var SAYT = 'https://eduhakimov.github.io/word/';
 
   function h(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
@@ -45,19 +47,23 @@
   }
 
   // ---- chizmalar
-  function hoshiyaViz(v) {
-    var k = 5.2, w = 21 * k, ht = 29.7 * k, m = v.m, c = function (key) { return v.xato.indexOf(key) >= 0 ? 'var(--ogoh)' : 'var(--ok)'; };
-    var l = m.left * k, r = m.right * k, t = m.top * k, b = m.bottom * k, qat = '', y;
+  function varaq(m, rang, nom) {
+    var k = 5.2, w = 21 * k, ht = 29.7 * k, l = m.left * k, r = m.right * k, t = m.top * k, b = m.bottom * k, qat = '', y;
     for (y = t + 9; y < ht - b - 4; y += 9) qat += '<rect x="' + (l + 3) + '" y="' + y + '" width="' + Math.max(4, w - l - r - 6 - (y % 27 ? 0 : 22)) + '" height="2.6" rx="1.3" fill="#c5cee0"/>';
-    function yoz(x, yy, key, anchor) { return '<text x="' + x + '" y="' + yy + '" text-anchor="' + anchor + '" fill="' + c(key) + '">' + String(m[key]).replace('.', ',') + '</text>'; }
-    return '<svg class="viz" viewBox="-34 -16 ' + (w + 68) + ' ' + (ht + 32) + '" role="img" aria-label="Sahifa hoshiyalari chizmasi">' +
+    function yoz(x, yy, key, anchor) { return '<text x="' + x + '" y="' + yy + '" text-anchor="' + anchor + '" fill="' + rang(key) + '">' + String(m[key]).replace('.', ',') + '</text>'; }
+    return '<figure><svg class="viz" viewBox="-30 -16 ' + (w + 60) + ' ' + (ht + 32) + '" role="img" aria-label="' + nom + ': sahifa hoshiyalari">' +
       '<rect width="' + w + '" height="' + ht + '" rx="3" fill="#f6f8fc"/>' + qat +
       '<rect x="' + l + '" y="' + t + '" width="' + (w - l - r) + '" height="' + (ht - t - b) + '" fill="none" stroke="#7b8bb0" stroke-dasharray="3 3" stroke-width=".8"/>' +
-      '<rect width="' + l + '" height="' + ht + '" fill="' + c('left') + '" opacity=".28"/>' +
-      '<rect x="' + (w - r) + '" width="' + r + '" height="' + ht + '" fill="' + c('right') + '" opacity=".28"/>' +
-      '<rect width="' + w + '" height="' + t + '" fill="' + c('top') + '" opacity=".28"/>' +
-      '<rect y="' + (ht - b) + '" width="' + w + '" height="' + b + '" fill="' + c('bottom') + '" opacity=".28"/>' +
-      yoz(-5, ht / 2 + 4, 'left', 'end') + yoz(w + 5, ht / 2 + 4, 'right', 'start') + yoz(w / 2, -5, 'top', 'middle') + yoz(w / 2, ht + 13, 'bottom', 'middle') + '</svg>';
+      '<rect width="' + l + '" height="' + ht + '" fill="' + rang('left') + '" opacity=".28"/>' +
+      '<rect x="' + (w - r) + '" width="' + r + '" height="' + ht + '" fill="' + rang('right') + '" opacity=".28"/>' +
+      '<rect width="' + w + '" height="' + t + '" fill="' + rang('top') + '" opacity=".28"/>' +
+      '<rect y="' + (ht - b) + '" width="' + w + '" height="' + b + '" fill="' + rang('bottom') + '" opacity=".28"/>' +
+      yoz(-5, ht / 2 + 4, 'left', 'end') + yoz(w + 5, ht / 2 + 4, 'right', 'start') + yoz(w / 2, -5, 'top', 'middle') + yoz(w / 2, ht + 13, 'bottom', 'middle') +
+      '</svg><figcaption>' + nom + '</figcaption></figure>';
+  }
+  function hoshiyaViz(v) {
+    return '<div class="juft">' + varaq(v.m, function (key) { return v.xato.indexOf(key) >= 0 ? 'var(--ogoh)' : 'var(--ok)'; }, 'Hozir') +
+      '<span class="oq" aria-hidden="true"></span>' + varaq(v.r, function () { return 'var(--ok)'; }, 'Kerak') + '</div>';
   }
   function oraliqViz(v) {
     function ustun(q, nom, rang) {
@@ -96,7 +102,7 @@
     }
     var past = h('div', 'past');
     var qayta = h('button', 'tugma ikkinchi', wordda ? 'Qayta tekshir' : 'Boshqa fayl tanlash');
-    qayta.onclick = function () { if (wordda) tekshir(); else { oxirgi = null; tur = ''; boshla(); } };
+    qayta.onclick = function () { if (wordda) tekshir(); else { oxirgi = null; boshla(); } };
     past.appendChild(qayta); ilova.appendChild(past);
   }
 

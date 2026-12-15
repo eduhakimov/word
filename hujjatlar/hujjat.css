@@ -1,0 +1,38 @@
+.hj main{display:grid;gap:14px}
+.hj .kirish h2{font-size:19px;line-height:1.3}
+.hj .kirish h3,.vb h3{font-size:17px}
+.vb{display:grid;gap:10px}
+.vb .izoh{color:var(--xira)}
+
+/* A4 varaq: 21 x 29,7; hoshiyalar foizda (chap 3/21, o'ng 1,5/21, tepa-past 2/29,7) */
+.a4{position:relative;background:#f6f8fc;color:#1b2440;border-radius:6px;aspect-ratio:21/29.7;width:100%;max-width:380px;margin:18px auto 22px;
+  box-shadow:0 18px 40px rgba(0,0,0,.5);font:400 clamp(8.5px,2.5vw,11.5px)/1.4 "Times New Roman",Times,serif}
+.ichi{position:absolute;left:14.29%;right:7.14%;top:6.73%;bottom:6.73%;outline:1px dashed #9fb0d6;display:flex;flex-direction:column;gap:.45em}
+.olch{position:absolute;font:700 10.5px Manrope,sans-serif;color:var(--ok);white-space:nowrap}
+.olch.t{top:-16px;left:50%;transform:translateX(-50%)}
+.olch.b{bottom:-16px;left:50%;transform:translateX(-50%)}
+.olch.l{left:2px;top:50%;transform:translateY(-50%);color:#0f8a5f;font-size:9.5px}
+.olch.r{right:1px;top:50%;transform:translateY(-50%) rotate(90deg);transform-origin:center;color:#0f8a5f;font-size:9px}
+.q{all:unset;box-sizing:border-box;position:relative;cursor:pointer;border-radius:4px;padding:2px 4px;outline:1.5px solid transparent;transition:background .15s,outline-color .15s}
+.q:hover,.q:focus-visible{background:rgba(59,130,246,.12)}
+.q.tanl{background:rgba(59,130,246,.18);outline-color:#3b82f6}
+.q i{position:absolute;left:-1.9em;top:.1em;width:1.5em;height:1.5em;border-radius:50%;background:#3b82f6;color:#fff;font:800 .85em/1.5em Manrope,sans-serif;text-align:center;font-style:normal}
+.q-ong{margin-left:50%}
+.q-ong i{left:-1.9em}
+.q-orta{text-align:center;font-weight:700;margin:.6em 0;letter-spacing:.04em}
+.q-orta i{left:calc(50% - 4.2em)}
+.q-matn{text-align:justify;text-indent:1.6em}
+.q-matn i,.q-past i{left:-1.7em;text-indent:0}
+.q-past{margin-top:1.2em;display:block}
+.q-past span{display:flex;justify-content:space-between;gap:6px}
+.tb{flex:1}
+.tush{min-height:74px;background:var(--yuza);border:1px solid var(--chiz);border-radius:14px;padding:12px 14px}
+.tush b{display:block;font-size:15px;margin-bottom:2px}
+.tush span{color:var(--xira);font-size:14px}
+
+.rst{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.hk{display:grid;gap:2px;padding:14px;border-radius:14px;background:linear-gradient(160deg,var(--yuza2),var(--yuza));border:1px solid var(--chiz);color:var(--matn);text-decoration:none}
+a.hk:hover{border-color:var(--kok)}
+.hk span{font-size:12.5px;color:var(--xira)}
+.hk.kut{background:transparent;border-style:dashed;opacity:.65}
+.hj a.tugma{text-align:center;text-decoration:none}

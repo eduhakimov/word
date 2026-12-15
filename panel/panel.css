@@ -67,7 +67,12 @@ button,select{font:inherit;color:inherit}
 .farq b{font-size:14px;overflow-wrap:anywhere}
 .yomon{color:var(--ogoh)}.yaxshi{color:var(--ok)}
 
-.viz{display:block;width:150px;margin:0 auto;font:700 9px Manrope,sans-serif;filter:drop-shadow(0 8px 18px rgba(0,0,0,.45))}
+.juft{display:flex;align-items:center;justify-content:center;gap:6px}
+.juft figure{margin:0;display:grid;gap:4px;justify-items:center;flex:1;min-width:0}
+.juft figcaption{font-size:12px;color:var(--xira);font-weight:700}
+.oq{flex:0 0 18px;height:2px;background:var(--xira);position:relative}
+.oq::after{content:"";position:absolute;right:0;top:-4px;border:5px solid transparent;border-left-color:var(--xira);border-right:0}
+.viz{display:block;width:100%;max-width:140px;margin:0 auto;font:700 9px Manrope,sans-serif;filter:drop-shadow(0 8px 18px rgba(0,0,0,.45))}
 .ovs{display:flex;gap:26px;justify-content:center}
 .ov{display:grid;gap:6px;justify-items:center;font-size:12px;color:var(--xira)}
 .ov i{display:grid;gap:var(--g);background:#f6f8fc;border-radius:5px;padding:9px 8px;width:84px}
