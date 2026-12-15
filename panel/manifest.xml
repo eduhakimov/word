@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<OfficeApp xmlns="http://schemas.microsoft.com/office/appforoffice/1.1"
+           xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+           xmlns:bt="http://schemas.microsoft.com/office/officeappbasictypes/1.0"
+           xmlns:ov="http://schemas.microsoft.com/office/taskpaneappversionoverrides"
+           xsi:type="TaskPaneApp">
+  <Id>218e11cf-0c75-4267-bd11-b91f50fc85b7</Id>
+  <Version>1.0.0.0</Version>
+  <ProviderName>Hakimov B.M.</ProviderName>
+  <DefaultLocale>uz-Latn-UZ</DefaultLocale>
+  <DisplayName DefaultValue="Word yordamchi"/>
+  <Description DefaultValue="Hujjatni talabga tekshiradi va har xatoni qadam-baqadam tuzatishni ko'rsatadi."/>
+  <IconUrl DefaultValue="https://eduhakimov.github.io/word/panel/belgi-32.png"/>
+  <HighResolutionIconUrl DefaultValue="https://eduhakimov.github.io/word/panel/belgi-64.png"/>
+  <SupportUrl DefaultValue="https://eduhakimov.github.io/word/panel/ornatish.html"/>
+  <AppDomains>
+    <AppDomain>https://eduhakimov.github.io</AppDomain>
+  </AppDomains>
+  <Hosts>
+    <Host Name="Document"/>
+  </Hosts>
+  <DefaultSettings>
+    <SourceLocation DefaultValue="https://eduhakimov.github.io/word/panel/index.html"/>
+  </DefaultSettings>
+  <Permissions>ReadWriteDocument</Permissions>
+  <VersionOverrides xmlns="http://schemas.microsoft.com/office/taskpaneappversionoverrides" xsi:type="VersionOverridesV1_0">
+    <Hosts>
+      <Host xsi:type="Document">
+        <DesktopFormFactor>
+          <GetStarted>
+            <Title resid="Boshlash.Sarlavha"/>
+            <Description resid="Boshlash.Matn"/>
+            <LearnMoreUrl resid="Boshlash.Havola"/>
+          </GetStarted>
+          <ExtensionPoint xsi:type="PrimaryCommandSurface">
+            <OfficeTab id="TabHome">
+              <Group id="Yordamchi.Guruh">
+                <Label resid="Guruh.Nom"/>
+                <Icon>
+                  <bt:Image size="16" resid="Belgi.16"/>
+                  <bt:Image size="32" resid="Belgi.32"/>
+                  <bt:Image size="80" resid="Belgi.80"/>
+                </Icon>
+                <Control xsi:type="Button" id="Yordamchi.Tugma">
+                  <Label resid="Tugma.Nom"/>
+                  <Supertip>
+                    <Title resid="Tugma.Nom"/>
+                    <Description resid="Tugma.Izoh"/>
+                  </Supertip>
+                  <Icon>
+                    <bt:Image size="16" resid="Belgi.16"/>
+                    <bt:Image size="32" resid="Belgi.32"/>
+                    <bt:Image size="80" resid="Belgi.80"/>
+                  </Icon>
+                  <Action xsi:type="ShowTaskpane">
+                    <TaskpaneId>Yordamchi.Panel</TaskpaneId>
+                    <SourceLocation resid="Panel.Manzil"/>
+                  </Action>
+                </Control>
+              </Group>
+            </OfficeTab>
+          </ExtensionPoint>
+        </DesktopFormFactor>
+      </Host>
+    </Hosts>
+    <Resources>
+      <bt:Images>
+        <bt:Image id="Belgi.16" DefaultValue="https://eduhakimov.github.io/word/panel/belgi-16.png"/>
+        <bt:Image id="Belgi.32" DefaultValue="https://eduhakimov.github.io/word/panel/belgi-32.png"/>
+        <bt:Image id="Belgi.80" DefaultValue="https://eduhakimov.github.io/word/panel/belgi-80.png"/>
+      </bt:Images>
+      <bt:Urls>
+        <bt:Url id="Panel.Manzil" DefaultValue="https://eduhakimov.github.io/word/panel/index.html"/>
+        <bt:Url id="Boshlash.Havola" DefaultValue="https://eduhakimov.github.io/word/panel/ornatish.html"/>
+      </bt:Urls>
+      <bt:ShortStrings>
+        <bt:String id="Boshlash.Sarlavha" DefaultValue="Word yordamchi tayyor"/>
+        <bt:String id="Guruh.Nom" DefaultValue="Yordamchi"/>
+        <bt:String id="Tugma.Nom" DefaultValue="Hujjatni tekshir"/>
+      </bt:ShortStrings>
+      <bt:LongStrings>
+        <bt:String id="Boshlash.Matn" DefaultValue="Home yorlig'idagi Hujjatni tekshir tugmasini bosing."/>
+        <bt:String id="Tugma.Izoh" DefaultValue="Hujjatni talabga tekshiradi va tuzatish qadamlarini ko'rsatadi."/>
+      </bt:LongStrings>
+    </Resources>
+  </VersionOverrides>
+</OfficeApp>

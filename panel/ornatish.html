@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Word yordamchini Word ichiga o'rnatish | Hakimov B.M.</title>
+<meta name="description" content="Word yordamchi panelini Word (kompyuter va veb) ichiga o'rnatish qadamlari.">
+<link rel="icon" href="belgi-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="panel.css?v=1">
+</head>
+<body>
+<header class="bosh">
+  <img src="belgi-64.png" alt="" width="36" height="36">
+  <div><h1>Word yordamchi</h1><p>Word ichiga o'rnatish</p></div>
+  <a class="sayt" href="./">Tekshirgich</a>
+</header>
+<main class="qoll">
+  <section class="kirish">
+    <h2>Panel Word'ning o'zida ochiladi</h2>
+    <p>O'rnatgach, Home yorlig'ida <b>Hujjatni tekshir</b> tugmasi paydo bo'ladi. Panel ochiq hujjatni tekshiradi, xato joyini ko'rsatadi va tuzatish qadamlarini beradi.</p>
+    <a class="tugma" href="manifest.xml" download="word-yordamchi.xml" style="text-align:center;text-decoration:none">Manifest faylini yuklab olish</a>
+  </section>
+  <section class="kirish">
+    <h3>Word veb-versiyasida (bepul, eng oson)</h3>
+    <ol>
+      <li><b>word.cloud.microsoft</b> saytida hujjatni oching.</li>
+      <li><b>Home</b> yorlig'ida <b>Add-ins</b> tugmasini bosing, so'ng <b>More Add-ins</b>.</li>
+      <li><b>My Add-ins</b> → <b>Upload My Add-in</b> ni tanlang.</li>
+      <li>Yuklab olingan <code>word-yordamchi.xml</code> faylini ko'rsating va <b>Upload</b> bosing.</li>
+    </ol>
+  </section>
+  <section class="kirish">
+    <h3>Kompyuterdagi Word'da (Windows)</h3>
+    <ol>
+      <li>Manifest faylini alohida papkaga saqlang va papkani tarmoqqa ulashing (Properties → Sharing → Share).</li>
+      <li>Word'da <b>File → Options → Trust Center → Trust Center Settings → Trusted Add-in Catalogs</b> ni oching.</li>
+      <li>Catalog Url maydoniga papkaning tarmoq manzilini (<code>\\kompyuter\papka</code>) yozing, <b>Add catalog</b>, <b>Show in Menu</b> ni belgilang.</li>
+      <li>Word'ni qayta oching: <b>Home → Add-ins → More Add-ins → Shared Folder</b> ichidan <b>Word yordamchi</b> ni tanlang.</li>
+    </ol>
+    <p class="izoh">Word o'rnatmasdan ham ishlatish mumkin: <a class="havola" href="./">faylni saytga yuklab tekshiring</a>.</p>
+  </section>
+</main>
+</body>
+</html>
