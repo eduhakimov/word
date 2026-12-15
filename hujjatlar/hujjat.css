@@ -22,7 +22,9 @@
 .q-orta{text-align:center;font-weight:700;margin:.6em 0;letter-spacing:.04em}
 .q-orta i{left:-1.7em}
 .q-past span>u{text-decoration:none;white-space:nowrap}
-.q-matn{text-align:justify;text-indent:1.6em}
+/* asosiy matn: ikki chetga + xatboshi 1,25 sm (14 pt da 2,5em) */
+.q-matn{text-align:justify}
+.q-matn>span{display:block;text-indent:2.5em}
 .q-matn i,.q-past i{left:-1.7em;text-indent:0}
 .q-past{margin-top:1.2em;display:block}
 .q-past span{display:flex;justify-content:space-between;gap:6px}

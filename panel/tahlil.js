@@ -175,6 +175,8 @@
 
     function qosh(o) { o.nk = o.nk || o.id; out.push(o); }
     function yomon(fn) { return P.filter(fn); }
+    // ish hujjatida asosiy matn abzasi: jumla bilan tugaydi, o'rtada emas, o'ngga surilmagan, imzo satri emas
+    function tanaMi(o) { return /[.!?]$/.test(o.toza) && o.jc !== 'center' && o.left < 6 && !/\S	/.test(o.text); }
     function parcha(list) { return list.length ? list[0].toza.slice(0, 90) : ''; }
 
     // 1. qog'oz va hoshiya
@@ -236,7 +238,7 @@
           "Abzas boshidagi → yoki · belgilarini o'chiring.", "Abzasni belgilab, <b>Paragraph</b> guruhi burchagidagi kichik strelkani bosing.",
           'Special: <b>First line</b>' + (R.ind ? ', By: <b>' + uz(R.ind) + ' sm</b>' : '') + ' qilib <b>OK</b> bosing.']});
       if (R.ind) {
-        var bi = yomon(function (o) { return (!R.rekv || (o.toza.length >= 60 && o.jc !== 'center' && o.left < 6)) && !o.bosh && Math.abs(o.ind - R.ind) > 0.03; });
+        var bi = yomon(function (o) { return (!R.rekv || tanaMi(o)) && !o.bosh && Math.abs(o.ind - R.ind) > 0.03; });
         qosh({id: 'xatboshi', ok: !bi.length, nom: "Xatboshi o'lchami", soni: bi.length, jami: P.length,
           topildi: bi.length ? uz(Math.round(bi[0].ind * 100) / 100) + ' sm' : uz(R.ind) + ' sm', kerak: uz(R.ind) + ' sm', parcha: parcha(bi), dars: 'a2-2.html',
           qadam: ['Asosiy matnni belgilang.', '<b>Home</b> → <b>Paragraph</b> guruhi burchagidagi kichik strelkani bosing.',
@@ -293,10 +295,10 @@
       qosh({id: 'tinish', ok: !tn.length, nom: "Tinish belgisi oldida probel yo'q", topildi: tn.length ? tn.length + ' ta abzasda' : "to'g'ri", kerak: "belgi so'zga yopishib turadi",
         parcha: parcha(tn), dars: 'hujjatlar/qoidalar.html#tinish',
         qadam: ["<b>Ctrl+H</b> bosing.", "Find what: <b>probel va vergul</b>, Replace with: <b>vergul</b>. <b>Replace All</b>.", "Nuqta va ikki nuqta uchun ham takrorlang."]});
-      var bd = mt.filter(function (o) { return o.jc !== 'both' && o.jc !== 'center' && o.toza.length >= 60; });
-      qosh({id: 'tekis', ok: !bd.length, nom: 'Asosiy matn ikki chetga tekislangan', topildi: bd.length ? 'chapga tekislangan' : "to'g'ri", kerak: 'Ctrl+J (Justify)',
+      var bd = keyin.filter(function (o) { return tanaMi(o) && o.jc !== 'both'; });
+      qosh({id: 'tekis', ok: !bd.length, nom: 'Asosiy matn ikki chetga tekislangan', topildi: bd.length ? bd.length + ' ta abzas ikki chetga tekislanmagan' : "to'g'ri", kerak: 'Ctrl+J (Justify), xatboshi 1,25 sm',
         parcha: parcha(bd), dars: 'hujjatlar/qoidalar.html#tekis',
-        qadam: ["Asosiy matn abzasiga kursorni qo'ying.", "<b>Ctrl+J</b> bosing: satrlar chap va o'ng hoshiyaga teng yetadi."]});
+        qadam: ["Asosiy matn abzasiga kursorni qo'ying.", "<b>Ctrl+J</b> bosing: satrlar chap va o'ng hoshiyaga teng yetadi.", "Shu abzasda Paragraph oynasi → Special: <b>First line</b> → <b>1,25 sm</b>.", "Matnning har bir abzasida, qisqa bo'lsa ham, takrorlang."]});
     }
     // 5. umumiy tozalik
     var q2 = hammasi.filter(function (o) { return /\S {2,}\S/.test(o.text); });
