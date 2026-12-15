@@ -254,3 +254,6 @@ del{color:#c0392b}ins{color:#1d7a46;text-decoration:underline}
 /* amaliy dars tugmasi (modul kartochkasida) */
 .amb{display:flex;align-items:center;justify-content:center;min-height:52px;margin:4px 0 14px;padding:0 18px;border-radius:14px;background:linear-gradient(120deg,var(--w-blue),var(--w-vio));color:#fff!important;font:800 16px Manrope;text-decoration:none;box-shadow:0 10px 28px -12px var(--w-blue)}
 .amb:hover{filter:brightness(1.1)}
+
+/* dizayn.css dagi bosh sahifa .chip (absolute + animatsiya) bilan to'qnashuvni yo'qotish: so'z-chip oddiy oqim elementi */
+.term.chip{position:static;left:auto;top:auto;right:auto;bottom:auto;z-index:auto;transform:none;animation:none;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none;display:inline-flex;align-items:center;gap:0;white-space:normal;text-align:left;border-radius:999px;font-size:13.5px}
