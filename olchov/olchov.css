@@ -19,7 +19,7 @@
 .olt em{font-style:normal;color:var(--w-mut);font-size:12.5px}
 .olt.on{border-color:var(--w-blue);box-shadow:0 0 0 2px var(--w-glow)}
 /* oyna */
-.ol-win{border-radius:12px;overflow:hidden;border:1px solid var(--w-line2);background:#E6E6E6;color:#222;font:500 12px Manrope,Segoe UI,sans-serif;box-shadow:0 18px 50px -24px #000}
+.ol-win{border-radius:12px;overflow:hidden;min-height:430px;border:1px solid var(--w-line2);background:#E6E6E6;color:#222;font:500 12px Manrope,Segoe UI,sans-serif;box-shadow:0 18px 50px -24px #000}
 .ol-ttl{background:#2B579A;color:#fff;padding:0 12px;height:34px;display:flex;align-items:center;gap:8px;font:600 12.5px Manrope;white-space:nowrap;overflow:hidden}
 .ol-ttl span{opacity:.8;overflow:hidden;text-overflow:ellipsis}
 .ol-body{display:grid;grid-template-columns:minmax(0,1fr);min-width:0}
@@ -91,5 +91,51 @@
 .ci b{font:800 18px var(--w-hd)}.ci span{color:var(--w-mut);font-size:14px;line-height:1.5}.ci em{font:700 12px Manrope;color:var(--w-blue);font-style:normal}
 .ci:hover{border-color:var(--w-blue)}
 
-@media(max-width:819px){.ol-pgw{position:sticky;top:0;z-index:3;background:#E6E6E6;padding-bottom:6px;box-shadow:0 6px 14px -8px rgba(0,0,0,.5)}}
-@media(max-width:819px){.ol-win{overflow:clip}.ol-pgw{top:56px}}
+/* ---- Word maketi (yangi) */
+.ol-win{position:relative;background:#F3F3F3}
+.ol-tabs2{display:flex;background:#fff;border-bottom:1px solid #d6d6d6;padding:0 6px;overflow-x:auto;scrollbar-width:none}
+.ol-tb{border:0;background:transparent;padding:0 13px;min-height:40px;font:700 12.5px Manrope,sans-serif;color:#333;cursor:pointer;border-bottom:3px solid transparent;flex:0 0 auto}
+.ol-tb.fl{background:#2B579A;color:#fff;margin:4px 6px 4px 0;min-height:32px;border-radius:4px}
+.ol-tb.on{color:#2B579A;border-bottom-color:#2B579A}
+.ol-rib{display:flex;gap:2px;background:#F8F8F8;border-bottom:1px solid #d0d0d0;padding:6px 8px 2px;overflow-x:auto;min-height:92px;align-items:stretch}
+.ol-grp{display:flex;flex-direction:column;justify-content:space-between;padding:0 8px;border-right:1px solid #dcdcdc;flex:0 0 auto}
+.ol-grp>label{text-align:center;font:600 10.5px Manrope;color:#666;padding:3px 0}
+.ol-gr{display:flex;gap:4px;align-items:center;flex:1}
+.ol-rb{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:54px;min-height:56px;border:1px solid transparent;border-radius:6px;background:transparent;color:#222;cursor:pointer;padding:2px 6px;font:600 11px Manrope}
+.ol-rb i{font-style:normal;font-size:20px;line-height:1.1;color:#2B579A}
+.ol-rb.sq{min-width:36px;min-height:36px;flex-direction:row}.ol-rb.sq i{font-size:16px}
+.ol-rb:hover,.ol-rb.act{background:#e1e9f6;border-color:#b9c8e4}
+.ol-fs{min-height:32px;width:128px;border:1px solid #aaa;border-radius:4px;font:600 12px Manrope;background:#fff;color:#111}
+.ol-sz{min-height:32px;width:46px;border:1px solid #aaa;border-radius:4px;font:600 12px Manrope;text-align:center;background:#fff;color:#111}
+.ol-lau{border:0;background:transparent;color:#2B579A;font-size:13px;cursor:pointer;padding:0 4px;min-width:28px;min-height:24px}
+.ol-mini{font:500 10.5px/1.35 Manrope;color:#555;padding:0 6px}
+.ol-empty{align-self:center;color:#666;font:600 12px Manrope;padding:0 10px}
+.ol-main{display:grid;grid-template-columns:minmax(0,1fr);min-width:0;background:#E6E6E6}
+@media(min-width:820px){.ol-main{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.ol-info{padding:12px;min-width:0;align-self:start}
+.ol-ov{position:absolute;inset:0;pointer-events:none}
+.ol-ov>*{pointer-events:auto}
+.ol-menu{position:absolute;width:210px;background:#fff;border:1px solid #b5b5b5;border-radius:6px;box-shadow:0 8px 24px rgba(0,0,0,.35);padding:4px;z-index:6}
+.ol-menu button{display:flex;flex-direction:column;align-items:flex-start;width:100%;min-height:44px;border:2px solid transparent;border-radius:4px;background:transparent;text-align:left;cursor:pointer;padding:4px 8px;color:#222;font:600 12px Manrope}
+.ol-menu button small{color:#666;font-weight:500;font-size:10.5px}
+.ol-menu button:hover{background:#e8eef8}
+.ol-menu .cm{border-top:1px solid #ddd;border-radius:0 0 4px 4px}
+.ol-dlg{position:absolute;right:10px;top:132px;width:min(310px,calc(100% - 20px));background:#fff;border:1px solid #9a9a9a;border-radius:8px;box-shadow:0 14px 40px rgba(0,0,0,.45);padding:12px;z-index:7;color:#222;display:flex;flex-direction:column;gap:8px}
+@media(max-width:819px){.ol-dlg{left:10px;right:10px;width:auto;top:100px}}
+.ol-dlg>b{font:800 13.5px Manrope}.ol-dlg small{color:#555;font:500 11px/1.4 Manrope}
+.ol-dt{font:700 11.5px Manrope;color:#2B579A;border-bottom:2px solid #2B579A;padding-bottom:3px;align-self:flex-start}
+.ol-dg{display:grid;gap:6px}
+.ol-df{display:grid;grid-template-columns:110px minmax(0,1fr);gap:8px;align-items:center;font:600 12px Manrope}
+.ol-df input,.ol-df select{min-height:34px;border:1px solid #9aa3b5;border-radius:5px;padding:0 8px;font:600 12.5px Manrope;background:#fff;color:#111;min-width:0;width:100%}
+.ol-df input:disabled,.ol-df select:disabled{background:#eee;color:#888}
+.ol-db{display:flex;gap:8px;justify-content:flex-end}
+.ol-db button{min-height:38px;min-width:76px;border-radius:5px;border:1px solid #9a9a9a;background:#f2f2f2;font:700 12.5px Manrope;cursor:pointer;color:#222}
+.ol-db .pri{background:#2B579A;border-color:#2B579A;color:#fff}
+.ol-pulse{position:relative;z-index:8;outline:3px solid #FFD21F!important;outline-offset:2px;border-radius:6px;animation:olp 1.1s ease-in-out infinite}
+@keyframes olp{0%,100%{box-shadow:0 0 0 0 rgba(255,210,31,.8)}50%{box-shadow:0 0 0 9px rgba(255,210,31,0)}}
+.ol-bub{position:absolute;z-index:9;background:#12193A;color:#fff;border:2px solid #FFD21F;border-radius:10px;padding:7px 10px;font:700 12.5px/1.35 Manrope;box-shadow:0 8px 22px rgba(0,0,0,.45);pointer-events:none}
+.ol-bub.bad{background:#7a1020;border-color:#ff6b7a}
+.ol-shake{animation:ols .4s}
+@keyframes ols{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.ol-cur{position:absolute;z-index:10;width:18px;height:18px;margin:-3px 0 0 -3px;background:#fff;border:2px solid #12193A;border-radius:50% 50% 50% 0;transform:rotate(-45deg);transition:left .6s ease,top .6s ease;pointer-events:none;box-shadow:0 2px 6px rgba(0,0,0,.4)}
+@media(prefers-reduced-motion:reduce){.ol-pulse{animation:none}.ol-cur{transition:none}}
