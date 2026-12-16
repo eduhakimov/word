@@ -50,6 +50,7 @@ var NAMES = {
   'view:print': ["Print Layout", "sahifa chop etiladigandek ko'rinadi"], 'view:read': ["Read Mode", "o'qish rejimi"],
   'view:web': ["Web Layout", "veb-sahifa ko'rinishi"], 'view:draft': ["Draft", "faqat matn"]
 };
+NAMES['new:blank'] = ['Blank document', "bo'sh hujjat yaratadi"]; NAMES['new:tpl'] = ['Shablon', 'tayyor shablondan hujjat ochadi']; NAMES['open:f1'] = ['Hisobot.docx', 'oddiy yangi hujjatni ochadi']; NAMES['open:f2'] = ['Eski_hisobot.doc', 'eski formatdagi fayl: Compatibility Mode']; NAMES['key:alt'] = ['Alt tugmasi', "tab harflarini ko'rsatadi"];
 NAMES['bs:copy'] = ["Save a Copy", "hujjat nusxasini yangi nom bilan saqlaydi"]; NAMES['bs:account'] = ["Account", "Office mavzusi va akkaunt sozlamalari"];
 NAMES['search:open'] = ["Qidiruv qutisi (lupa)", "buyruqni nomi bo'yicha topadi"]; NAMES['theme'] = ["Office Theme ro'yxati", "dastur rangini tanlaydi"]; NAMES['dlg:type'] = ["Turi (Save as type)", "fayl formatini tanlaydi"];
 ['Info', 'New', 'Open', 'Print', 'Share', 'Options'].forEach(function (n) { NAMES['bs:' + n.toLowerCase()] = [n, "File menyusining boshqa bo'limi"]; });
@@ -57,7 +58,7 @@ NAMES['search:open'] = ["Qidiruv qutisi (lupa)", "buyruqni nomi bo'yicha topadi"
 /* ---------- lug'at ---------- */
 var BASE = { tab: 'Home', ribbon: 'full', peek: false, ruler: false, grid: false, navp: false, zoom: 100, view: 'print',
   backstage: false, bsPage: '', dlg: false, dlgTitle: 'Save As', dlgName: 'Hujjat1', name: 'Hujjat1', saved: false, dirty: false,
-  theme: 'colorful', pagelight: false, ftype: 'docx', pdf: false, search: false, sq: '' };
+  theme: 'colorful', pagelight: false, ftype: 'docx', pdf: false, search: false, sq: '', kt: false, opened: '', newdoc: '', exp: '' };
 var DOC = ['<b>Semestr hisoboti</b>',
   "Ushbu hisobotda 2026-yil kuzgi semestrda bajarilgan ishlar qisqacha bayon qilinadi.",
   "Guruhda 16 hafta davomida dars o'tildi, davomat o'rtacha 94 foizni tashkil etdi.",
@@ -85,8 +86,8 @@ function bsPane(S) {
     [['colorful', 'Colorful'], ['darkgray', 'Dark Gray'], ['black', 'Black'], ['white', 'White'], ['system', 'Use system setting']].map(function (o) { return '<option value="' + o[0] + '"' + (S.theme === o[0] ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select></label><small>Tanlov barcha Office dasturlariga ta\u2019sir qiladi.</small>';
   if (P === 'print') return '<b>Print</b><small>Nusxalar soni: 1 \u00B7 Printer: Office printeri</small><span class="pbtn">Print</span><small>O\u2019ng tomonda chop etilishi ko\u2019rinadi (Print Preview).</small>';
   if (P === 'info') return '<b>Info</b><small>Hujjat xossalari, himoya va versiyalar shu yerda.</small>';
-  if (P === 'new') return '<b>New</b><small>Bo\u2019sh hujjat yoki tayyor shablon tanlanadi.</small>';
-  if (P === 'open') return '<b>Open</b><small>Yaqinda ochilgan fayllar va fayl joylashuvlari.</small>';
+  if (P === 'new') return '<b>New</b><small>Yangi hujjat: bo’sh yoki shablon.</small><button type="button" class="bfl" data-ev="new:blank"><b>Blank document</b><span>bo’sh hujjat</span></button><button type="button" class="bfl" data-ev="new:tpl"><b>Take a tour</b><span>tayyor shablon</span></button>';
+  if (P === 'open') return '<b>Open</b><small>Recent: yaqinda ochilgan fayllar</small><button type="button" class="bfl" data-ev="open:f1"><b>Hisobot.docx</b><span>Hujjatlar</span></button><button type="button" class="bfl" data-ev="open:f2"><b>Eski_hisobot.doc</b><span>Hujjatlar</span></button>';
   if (P === 'share') return '<b>Share</b><small>Hujjatni boshqalarga yuborish yoki birga tahrirlash.</small>';
   if (P === 'options') return '<b>Options</b><small>Word sozlamalari oynasini ochadi.</small>';
   return '<b>' + (S.saved ? esc(S.name) : 'Hujjat1') + '</b><small>' + (S.saved ? 'Saqlangan hujjat' : 'Hali saqlanmagan hujjat') + '</small>';
@@ -100,12 +101,12 @@ function searchHTML(S) {
 }
 function winHTML(S) {
   var tabs = ['File', 'Home', 'Insert', 'Layout', 'View'].map(function (n) {
-    return '<button type="button" class="wtab' + (n === 'File' ? ' file' : '') + (S.tab === n && !S.backstage ? ' on' : '') + '" data-ev="tab:' + n + '">' + n + '</button>';
+    return '<button type="button" class="wtab' + (n === 'File' ? ' file' : '') + (S.tab === n && !S.backstage ? ' on' : '') + '" data-ev="tab:' + n + '">' + n + (S.kt ? '<kbd class="kt">' + ({ File: 'F', Home: 'H', Insert: 'N', Layout: 'P', View: 'W' })[n] + '</kbd>' : '') + '</button>';
   }).join('');
   var rcls = S.ribbon === 'full' ? 'full' : (S.peek ? 'peek' : 'hid');
   var doc = DOC.map(function (p, i) { return '<p' + (i === 0 ? ' class="ttl"' : '') + '>' + p + '</p>'; }).join('');
   var read = S.view === 'read';
-  var nm = S.name + (S.saved ? ' — Saved' : ' — Word') + (S.dirty ? ' ●' : '');
+  var nm = S.name + (S.saved ? ' — Saved' : ' — Word') + (S.dirty ? ' ●' : '') + (S.opened === 'doc' ? ' [Compatibility Mode]' : '');
   var svg = function (d) { return '<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round">' + d + '</svg>'; };
   return '' +
     '<div class="ww-title"><span class="ww-qa"><button type="button" class="qb" data-ev="qat:save" title="Save">' + svg('<path d="M2.5 2.5h8l3 3v8h-11z"/><path d="M5 2.5v3.5h5V2.5M5 13.5V9h6v4.5"/>') + '</button>' +
@@ -132,9 +133,9 @@ function winHTML(S) {
         return '<button type="button" class="' + (S.bsPage === n.toLowerCase() ? 'on' : '') + '" data-ev="' + e + '">' + n + '</button>';
       }).join('') + '</div><div class="bsr">' + bsPane(S) + '</div></div>' : '') +
     (S.dlg ? '<div class="ww-dlgw"><div class="ww-dlg" role="dialog" aria-label="' + S.dlgTitle + '"><b>' + S.dlgTitle + '</b><div class="dl">Saqlash joyi: <u>Bu kompyuter › Hujjatlar</u></div>' +
-      '<label class="dl">Fayl nomi<input type="text" class="adn" data-ev="dlg:name" value="' + esc(S.dlgName) + '" maxlength="40" autocomplete="off"></label><label class="dl">Turi<select class="adt" data-ev="dlg:type"><option value="docx"' + (S.ftype === 'docx' ? ' selected' : '') + '>Word Document (*.docx)</option><option value="pdf"' + (S.ftype === 'pdf' ? ' selected' : '') + '>PDF (*.pdf)</option></select></label>' +
+      '<label class="dl">Fayl nomi<input type="text" class="adn" data-ev="dlg:name" value="' + esc(S.dlgName) + '" maxlength="40" autocomplete="off"></label><label class="dl">Turi<select class="adt" data-ev="dlg:type"><option value="docx"' + (S.ftype === 'docx' ? ' selected' : '') + '>Word Document (*.docx)</option><option value="pdf"' + (S.ftype === 'pdf' ? ' selected' : '') + '>PDF (*.pdf)</option><option value="rtf"' + (S.ftype === 'rtf' ? ' selected' : '') + '>Rich Text Format (*.rtf)</option><option value="doc"' + (S.ftype === 'doc' ? ' selected' : '') + '>Word 97-2003 Document (*.doc)</option></select></label>' +
       '<div class="db"><button type="button" class="pri" data-ev="dlg:save">Save</button><button type="button" data-ev="dlg:cancel">Cancel</button></div></div></div>' : '') +
-    (S.pdf ? '<div class="ww-toast">' + esc(S.name) + '.pdf yaratildi</div>' : '') +
+    (S.pdf ? '<div class="ww-toast">' + esc(S.name) + '.pdf yaratildi</div>' : '') + (S.exp ? '<div class="ww-toast">' + esc(S.name) + '.' + S.exp + ' saqlandi</div>' : '') +
     (S.search ? '<div class="ww-srchw"><div class="ww-srch"><input type="text" class="asi" data-ev="search:type" placeholder="Buyruqni qidiring…" value="' + esc(S.sq) + '" autocomplete="off"><div class="sres">' + searchHTML(S) + '</div><button type="button" class="sx" data-ev="search:close">Yopish</button></div></div>' : '');
 }
 function dims(root) {
@@ -153,7 +154,7 @@ function scaleCanvas(root, S) {
   sc.style.width = w + 'px'; sc.style.height = hh + 'px';
   var cv = $('.ww-canvas', root); if (cv && cv.classList.contains('v-web')) { sc.style.width = '100%'; }
 }
-function paint(root, S) { root.innerHTML = winHTML(S); root.classList.toggle('th-black', S.theme === 'black'); root.classList.toggle('pd', S.theme === 'black' && !S.pagelight); scaleCanvas(root, S); }
+function paint(root, S) { root.innerHTML = winHTML(S); root.classList.toggle('th-black', S.theme === 'black' || S.theme === 'darkgray'); root.classList.toggle('pd', S.theme === 'black' && !S.pagelight); scaleCanvas(root, S); }
 
 /* ---------- dars ---------- */
 function Lesson(box, cfg) {
@@ -230,11 +231,14 @@ function Lesson(box, cfg) {
       else if (a === 'pick') { var id = p[2]; if (id === 'ruler') S.ruler = !S.ruler; else if (id === 'grid') S.grid = !S.grid; else if (id === 'navp') S.navp = !S.navp; else if (id === 'zoom100') S.zoom = 100; S.search = false; }
       return;
     }
-    if (k === 'key') { if (a === 'ctrl+f1') { S.ribbon = S.ribbon === 'full' ? 'tabs' : 'full'; S.peek = false; } else if (a === 'ctrl+s') save(); else if (a === 'f12') { S.backstage = false; openDlg(); } else if (a === 'ctrl+f') S.navp = true; else if (a === 'alt+q') { S.search = true; S.sq = ''; } return; }
+    if (k === 'key') { if (a === 'ctrl+f1') { S.ribbon = S.ribbon === 'full' ? 'tabs' : 'full'; S.peek = false; } else if (a === 'ctrl+s') save(); else if (a === 'f12') { S.backstage = false; openDlg(); } else if (a === 'ctrl+f') S.navp = true; else if (a === 'alt+q') { S.search = true; S.sq = ''; } else if (a === 'ctrl+n') { S.newdoc = 'blank'; S.name = 'Hujjat2'; S.saved = false; } else if (a === 'alt') S.kt = !S.kt; else if (S.kt && ({ h: 'Home', n: 'Insert', p: 'Layout', w: 'View' })[a]) { S.tab = ({ h: 'Home', n: 'Insert', p: 'Layout', w: 'View' })[a]; S.kt = false; if (S.ribbon === 'tabs') S.peek = true; } else if (S.kt && a === 'f') { S.kt = false; S.backstage = true; } return; }
+    if (k === 'new') { S.backstage = false; S.newdoc = a; S.name = 'Hujjat2'; S.saved = false; return; }
+    if (k === 'open') { S.backstage = false; S.opened = a === 'f2' ? 'doc' : 'docx'; S.name = a === 'f2' ? 'Eski_hisobot' : 'Hisobot'; S.saved = true; return; }
     if (k === 'qat') { save(); return; }
     if (k === 'bs') { if (a === 'back') S.backstage = false; else if (a === 'save') { save(); } else if (a === 'saveas') { S.backstage = false; openDlg(); } else if (a === 'copy') { S.backstage = false; openDlg('Save a Copy'); } else S.bsPage = a; return; }
     if (k === 'dlg') {
       if (a === 'name') S.dlgName = m && m.v != null ? m.v : S.dlgName;
+      else if (a === 'save' && (S.ftype === 'rtf' || S.ftype === 'doc')) { S.exp = S.ftype; S.dlg = false; S.ftype = 'docx'; }
       else if (a === 'save' && S.ftype === 'pdf') { S.pdf = true; S.dlg = false; S.ftype = 'docx'; }
       else if (a === 'save') { var n = String(S.dlgName).replace(/\.docx$/i, '').trim(); if (!n) { S.dlgName = 'Hujjat1'; n = 'Hujjat1'; } S.name = n; S.saved = true; S.dirty = false; S.dlg = false; }
       else if (a === 'cancel') S.dlg = false;
@@ -463,6 +467,9 @@ function Lesson(box, cfg) {
     else if (e.ctrlKey && e.key.toLowerCase() === 'f') k = 'key:ctrl+f';
     else if (e.key === 'F12') k = 'key:f12';
     else if (e.altKey && e.key.toLowerCase() === 'q') k = 'key:alt+q';
+    else if (e.ctrlKey && e.key.toLowerCase() === 'n') k = 'key:ctrl+n';
+    else if (e.key === 'Alt') k = 'key:alt';
+    else if (!e.ctrlKey && !e.altKey && ['h', 'n', 'p', 'w', 'f'].indexOf(e.key.toLowerCase()) > -1 && S && S.kt) k = 'key:' + e.key.toLowerCase();
     if (k) { e.preventDefault(); fire(k); }
     else if (e.key === 'Enter' && e.target.matches('.adn')) { e.preventDefault(); fire('dlg:save'); }
   });

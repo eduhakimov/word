@@ -116,6 +116,8 @@ function Start(root, cfg) {
       '</div><div class="ol-db"><button type="button" class="pri" data-id="pa:ok">OK</button><button type="button" data-id="pa:cancel">Cancel</button></div></div>';
     if (U.menu === 'margins') ov += '<div class="ol-menu" data-anchor="btn:margins">' + [['normal', 'Normal', 'Top 2,54 · Left 2,54'], ['narrow', 'Narrow', 'Top 1,27 · Left 1,27'], ['moderate', 'Moderate', 'Top 2,54 · Left 1,91'], ['wide', 'Wide', 'Top 2,54 · Left 5,08']].map(function (m) { return '<button type="button" data-id="menu:' + m[0] + '"><b>' + m[1] + '</b><small>' + m[2] + '</small></button>'; }).join('') + '<button type="button" class="cm" data-id="menu:custom"><b>Custom Margins…</b></button></div>';
     elOv.innerHTML = ov;
+    if (U.dlg && !root._dlgOpen && window.innerWidth < 820) { try { elPg.scrollIntoView({ block: 'start' }); } catch (e) {} }
+    root._dlgOpen = !!U.dlg;
     drawPage(); place();
   }
   function place() {

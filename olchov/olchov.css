@@ -121,7 +121,7 @@
 .ol-menu button:hover{background:#e8eef8}
 .ol-menu .cm{border-top:1px solid #ddd;border-radius:0 0 4px 4px}
 .ol-dlg{position:absolute;right:10px;top:132px;width:min(310px,calc(100% - 20px));background:#fff;border:1px solid #9a9a9a;border-radius:8px;box-shadow:0 14px 40px rgba(0,0,0,.45);padding:12px;z-index:7;color:#222;display:flex;flex-direction:column;gap:8px}
-@media(max-width:819px){.ol-dlg{left:10px;right:10px;width:auto;top:100px}}
+@media(max-width:819px){.ol-dlg{position:fixed;left:8px;right:8px;bottom:8px;top:auto;width:auto;max-height:46vh;overflow:auto;z-index:60;padding:10px;gap:6px}.ol-df input,.ol-df select{min-height:32px}}
 .ol-dlg>b{font:800 13.5px Manrope}.ol-dlg small{color:#555;font:500 11px/1.4 Manrope}
 .ol-dt{font:700 11.5px Manrope;color:#2B579A;border-bottom:2px solid #2B579A;padding-bottom:3px;align-self:flex-start}
 .ol-dg{display:grid;gap:6px}
