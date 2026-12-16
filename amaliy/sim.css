@@ -208,3 +208,10 @@
 .ww-p2 i{font:700 11px Manrope;color:#2B579A;font-style:normal}.ww-p2 s{display:block;height:7px;background:#cfd6e4;border-radius:3px}
 .ww-title b{min-width:64px}
 @media(max-width:560px){.ww-title .qb.dis{display:none}.ww-title .ww-dots{display:none}.ww-title{gap:5px}.ast{padding:3px 6px}}
+.ww-pv{display:flex;align-items:center;gap:8px;background:#fff4c2;color:#5b4700;padding:6px 10px;font:600 11.5px Manrope;border-bottom:1px solid #e0cc6a}
+.ww-pv span{flex:1}.ww-pv button{min-height:34px;border:0;border-radius:5px;background:#2B579A;color:#fff;font:700 12px Manrope;padding:0 12px;cursor:pointer}
+.shb{background:rgba(255,255,255,.18);border:0;color:#fff;border-radius:10px;padding:3px 8px;font:700 10.5px Manrope;cursor:pointer;white-space:nowrap}
+.pm{color:#2B579A;font-style:normal;opacity:.8}
+.api{height:36px;border:1.5px solid #2B579A;border-radius:6px;padding:0 10px;font:600 13px Manrope;color:#111;background:#fff}
+.adl{height:38px;border:1px solid #9aa3b5;border-radius:6px;background:#fff;color:#111;font:600 13px Manrope;padding:0 8px}
+@media(max-width:560px){.wtab{min-width:0;padding:0 7px;font-size:12px}.wtab.file{margin-right:1px}.wcol{position:sticky;right:0;background:#2B579A;width:32px}}
