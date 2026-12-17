@@ -3,8 +3,8 @@
 --w-blue:#3D8BFF;--w-blue2:#2B579A;--w-vio:#7B6CFF;--w-hl:#FFE45C;--w-ok:#3DDC97;--w-bad:#FF6B7A;--w-paper:#F6F7FB;--w-ink:#1B2340;--w-glow:rgba(61,139,255,.22);--w-r:18px;--w-hd:"Bricolage Grotesque","Unbounded",system-ui,sans-serif}
 [data-theme=light]{--w-bg:#EEF2FB;--w-bg2:#E3EAF8;--w-card:#fff;--w-card2:#F5F8FF;--w-fg:#12193A;--w-mut:#56638A;--w-line:rgba(30,50,120,.12);--w-line2:rgba(30,50,120,.22);--w-glow:rgba(61,139,255,.16);--w-hl:#FFD21F}
 body:has(.w){background:radial-gradient(1100px 520px at 12% -8%,rgba(61,139,255,.20),transparent 60%),radial-gradient(900px 480px at 100% 0,rgba(123,108,255,.16),transparent 55%),var(--w-bg);background-attachment:fixed;color:var(--w-fg)}
-.w{max-width:940px;margin:0 auto;padding:26px 16px 72px;font-family:Manrope,system-ui,sans-serif}
-.w.home{max-width:1060px}
+.w{max-width:1180px;margin:0 auto;padding:26px 16px 72px;font-family:Manrope,system-ui,sans-serif}
+.w.home{max-width:1180px}
 .w *{box-sizing:border-box}
 .w a{color:var(--w-blue)}
 nav.bk{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
@@ -182,7 +182,7 @@ body.fast .more,body.fast .src{display:none}
 .pn{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:26px 0 0}
 .pn a{display:block;padding:14px;border:1px solid var(--w-line2);border-radius:14px;text-decoration:none;color:var(--w-fg);background:var(--w-card);min-height:64px}
 .pn a.n{text-align:right}.pn small{display:block;color:var(--w-mut);font-size:12px}
-footer.pg{max-width:940px;margin:0 auto;padding:0 16px 40px;color:var(--w-mut);font-size:12.5px}
+footer.pg{max-width:1180px;margin:0 auto;padding:0 16px 40px;color:var(--w-mut);font-size:12.5px}
 .xpb{position:fixed;right:12px;bottom:12px;z-index:30;background:var(--w-card2);border:1px solid var(--w-line2);border-radius:999px;padding:9px 14px;color:var(--w-fg);font:800 13px Manrope;text-decoration:none;box-shadow:0 10px 30px -10px #000}
 .xpb b{color:var(--w-hl)}
 .pop{position:fixed;left:50%;bottom:70px;transform:translateX(-50%);background:linear-gradient(120deg,var(--w-hl),#ffb84d);color:#3a2f00;font:800 14px Manrope;padding:10px 18px;border-radius:999px;z-index:40;box-shadow:0 12px 30px -10px #000;animation:pp 2.2s forwards}
