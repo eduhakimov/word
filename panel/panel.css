@@ -110,3 +110,13 @@ button,select{font:inherit;color:inherit}
 .nega{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px 10px;font-size:13px;padding:10px 12px;border-radius:12px;border:1px solid var(--chiz);background:rgba(124,108,255,.08)}
 .nega dt{color:#b9b0ff;font-weight:700;white-space:nowrap}
 .nega dd{margin:0;color:var(--matn)}
+
+/* Yorug' rejim (asosiy saytdagi kun/tun tugmasi <html data-theme="light"> qo'yadi). Office plagini bu rejimni qo'ymaydi. */
+:root[data-theme="light"]{
+  --fon:#f4f6fb;--fon2:#e9eef9;--yuza:#ffffff;--yuza2:#eef2fb;--chiz:#cdd6ec;
+  --matn:#14203d;--xira:#4d5c80;--kok:#2563eb;--kok2:#6d5df0;--ok:#0f8a5f;--ogoh:#b45309;
+  --g:linear-gradient(135deg,#2563eb,#6d5df0);
+}
+:root[data-theme="light"] body{background:radial-gradient(120% 60% at 100% 0,#dbe6ff 0,transparent 60%),radial-gradient(90% 50% at 0 100%,#e8defc 0,transparent 55%),var(--fon)}
+:root[data-theme="light"] :focus-visible{outline-color:#2563eb}
+:root[data-theme="light"] .holat.xato{color:#7a4a05;background:#fdecc8}
