@@ -5,7 +5,7 @@
   var T = window.WTahlil, ilova = $('#ilova'), wordda = false, oxirgi = null, ochiq = '';
   var tur = (new URLSearchParams(location.search).get('tur') || '');
   if (!T.PROFIL[tur]) tur = '';
-  var SAYT = 'https://eduhakimov.github.io/word/';
+  var SAYT = 'https://eduhakimov.uz/word/';
 
   function h(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]; }); }
